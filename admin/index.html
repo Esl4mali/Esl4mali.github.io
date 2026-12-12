@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>لوحة التحكم — Eslam Ali</title>
+<style>
+  :root {
+    --ink: #1d1d1f; --ink2: #424245; --muted: #6e6e73; --page: #f6f6f8; --card: #fff;
+    --hair: #e4e4e8; --accent: #0071e3; --accent2: #0062c4; --wash: #f0f0f3; --danger: #c9202b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, Arial, sans-serif;
+    color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.45;
+    padding: 28px 18px 80px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 30px; letter-spacing: -.03em; margin: 0 0 4px; }
+  h2 { font-size: 19px; letter-spacing: -.02em; margin: 0 0 10px; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--hair); border-radius: 20px; padding: 20px; margin: 0 0 16px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  input[type=text], input[type=password], select {
+    font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--hair);
+    border-radius: 12px; padding: 11px 13px; min-height: 44px; width: 100%; max-width: 520px;
+  }
+  input[type=file] { font: inherit; font-size: 14px; }
+  button {
+    font: inherit; font-size: 15px; min-height: 44px; padding: 0 18px; border-radius: 99px;
+    border: 1px solid transparent; background: var(--wash); color: var(--ink); cursor: pointer;
+    transition: background .2s, transform .2s, opacity .2s;
+  }
+  button:hover { background: #e8e8ec; }
+  button.primary { background: var(--accent); color: #fff; }
+  button.primary:hover { background: var(--accent2); }
+  button.small { min-height: 34px; font-size: 13px; padding: 0 12px; }
+  button.danger { background: #fdecec; color: var(--danger); }
+  button.danger:hover { background: #fbdcdc; }
+  button[disabled] { opacity: .45; cursor: default; }
+  .tabs { display: flex; gap: 6px; margin: 18px 0 14px; }
+  .tabs button { border-radius: 99px; }
+  .tabs button.on { background: var(--ink); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .tile { border: 1px solid var(--hair); border-radius: 14px; overflow: hidden; background: #fff; }
+  .tile img { display: block; width: 100%; height: 130px; object-fit: cover; background: var(--wash); }
+  .tile .meta { padding: 8px 9px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .tile input[type=text] { min-height: 32px; padding: 5px 8px; font-size: 12.5px; border-radius: 9px; }
+  .tile .nm { font-size: 11.5px; color: var(--muted); word-break: break-all; }
+  .log { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: #101012; color: #e8e8ec;
+         border-radius: 12px; padding: 12px 14px; max-height: 260px; overflow: auto; white-space: pre-wrap; margin: 12px 0 0; display: none; }
+  .log.on { display: block; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted);
+          background: var(--wash); border-radius: 99px; padding: 5px 12px; }
+  ol { margin: 8px 0 0; padding-inline-start: 20px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); }
+  .hide { display: none; }
+  .thumb { width: 100%; height: 130px; object-fit: cover; background: var(--wash); border-radius: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>لوحة التحكم</h1>
+  <p class="muted">إضافة صور لمشاريع البورتفوليو أو حذفها، ونشر الموقع على GitHub Pages. كل التغييرات تتحفظ على GitHub مباشرة، والموقع بيتحدث بعدها بدقيقة تقريبًا.</p>
+
+  <div class="card">
+    <h2>١. مفتاح GitHub</h2>
+    <p class="muted">مفتاح مرة واحدة بس، وبيتحفظ في المتصفح ده لوحده. لو مش موجود عندك: GitHub ← Settings ← Developer settings ← Personal access tokens ← Tokens (classic) ← Generate new token (classic)، علّم على <b>repo</b> بس، وبعدين انسخ المفتاح اللي هيظهر (مش بيظهر تاني). </p>
+    <div class="row">
+      <input type="password" id="token" placeholder="ghp_…" autocomplete="off" />
+      <button id="saveToken" class="primary">حفظ</button>
+      <button id="testToken">اختبار الاتصال</button>
+      <span class="pill" id="connState">مش متصل</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button id="tabImages" class="on">الصور</button>
+    <button id="tabPublish">نشر الموقع</button>
+  </div>
+
+  <!-- ===== IMAGES ===== -->
+  <section id="paneImages">
+    <div class="card">
+      <h2>٢. اختار المشروع</h2>
+      <div class="row">
+        <select id="project"></select>
+        <button id="reload">تحديث</button>
+      </div>
+      <p class="muted" id="projInfo" style="margin-top:10px"></p>
+    </div>
+
+    <div class="card">
+      <h2>الصور الحالية</h2>
+      <p class="muted">عدّل العنوان تحت أي صورة لو حابب، أو اضغط «حذف».</p>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>إضافة صور</h2>
+      <p class="muted">اختار صورة أو أكتر من جهازك. بتتحول تلقائيًا لـ WebP بعرض أقصى 1600 بكسل، وبتاخد اسمها ورقمها من ترتيب فولدر المشروع.</p>
+      <input type="file" id="addFiles" accept="image/*" multiple />
+      <div class="grid" id="newGrid" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button id="save" class="primary">حفظ التغييرات</button>
+        <span class="pill" id="dirty">مفيش تغييرات</span>
+      </div>
+      <pre class="log" id="log1"></pre>
+    </div>
+  </section>
+
+  <!-- ===== PUBLISH ===== -->
+  <section id="panePublish" class="hide">
+    <div class="card">
+      <h2>نشر الموقع على GitHub</h2>
+      <p class="muted">اختار فولدر الموقع اللي جالك في الملف المضغوط (الفولدر اللي فيه <b>index.html</b>). الصفحة دي هترفع كل الملفات في كوميت واحد على ريبو <b>Esl4mali.github.io</b>، وبعدها بتفعّل GitHub Pages لو الصلاحية موجودة.</p>
+      <ol class="muted">
+        <li>فك ضغط الملف، هتلاقي فولدر اسمه <b>site</b>.</li>
+        <li>اختار الفولدر ده من الزرار تحت.</li>
+        <li>اضغط «انشر الموقع».</li>
+        <li>لو ظهر إن GitHub Pages مقفول: افتح Settings ← Pages ← Source: Deploy from a branch ← main / (root) ← Save، واستنى دقيقة.</li>
+      </ol>
+      <div class="row" style="margin-top:14px">
+        <input type="file" id="siteFolder" webkitdirectory directory multiple />
+        <button id="publish" class="primary">انشر الموقع</button>
+      </div>
+      <pre class="log" id="log2"></pre>
+    </div>
+  </section>
+</div>
+
+<script>
+const OWNER = 'Esl4mali', REPO = 'Esl4mali.github.io', BRANCH = 'main';
+const API = 'https://api.github.com';
+const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+const SITE = `https://esl4mali.github.io/`;
+
+let token = localStorage.getItem('gh_token') || '';
+const $ = (id) => document.getElementById(id);
+
+/* ---------- helpers ---------- */
+function headers(extra) {
+  return Object.assign({ Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' }, extra || {});
+}
+async function api(path, opts) {
+  opts = opts || {};
+  const r = await fetch(API + path, Object.assign({}, opts, { headers: headers(opts.headers) }));
+  if (!r.ok) {
+    const t = await r.text();
+    throw new Error(path.split('?')[0] + ' → ' + r.status + ' ' + t.slice(0, 180));
+  }
+  return r.status === 204 ? null : r.json();
+}
+function b64encode(bytes) {
+  let s = '', chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) s += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  return btoa(s);
+}
+function b64decode(str) {
+  const bin = atob((str || '').replace(/\s/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+async function getJson(path) {
+  const r = await api(`/repos/${OWNER}/${REPO}/contents/${path}?ref=${BRANCH}`);
+  return { data: JSON.parse(new TextDecoder().decode(b64decode(r.content))), sha: r.sha };
+}
+async function putJson(path, obj, message, sha) {
+  const content = b64encode(new TextEncoder().encode(JSON.stringify(obj, null, 2)));
+  return api(`/repos/${OWNER}/${REPO}/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message, content, sha, branch: BRANCH }) });
+}
+async function putBytes(path, bytes, message) {
+  let sha;
+  try { const cur = await api(`/repos/${OWNER}/${REPO}/contents/${path}?ref=${BRANCH}`); sha = cur.sha; } catch (e) {}
+  const body = { message, content: b64encode(bytes), branch: BRANCH };
+  if (sha) body.sha = sha;
+  return api(`/repos/${OWNER}/${REPO}/contents/${path}`, { method: 'PUT', body: JSON.stringify(body) });
+}
+async function deletePath(path, message) {
+  let sha;
+  try { const cur = await api(`/repos/${OWNER}/${REPO}/contents/${path}?ref=${BRANCH}`); sha = cur.sha; } catch (e) { return; }
+  await api(`/repos/${OWNER}/${REPO}/contents/${path}`, { method: 'DELETE', body: JSON.stringify({ message, sha, branch: BRANCH }) });
+}
+function log(el, msg) {
+  el.classList.add('on');
+  el.textContent += msg + '\n';
+  el.scrollTop = el.scrollHeight;
+}
+const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const pad2 = (n) => String(n).padStart(2, '0');
+
+/* ---------- connection ---------- */
+function setToken(v) {
+  token = v.trim();
+  if (token) localStorage.setItem('gh_token', token); else localStorage.removeItem('gh_token');
+}
+$('token').value = token;
+$('saveToken').onclick = () => { setToken($('token').value); $('connState').textContent = 'اتحفظ'; };
+$('testToken').onclick = async () => {
+  setToken($('token').value);
+  try {
+    const repo = await api(`/repos/${OWNER}/${REPO}`);
+    $('connState').textContent = 'متصل بـ ' + repo.full_name;
+    $('connState').style.color = '#1a7f37';
+    loadContent();
+  } catch (e) {
+    $('connState').textContent = 'فشل: ' + e.message;
+    $('connState').style.color = '#c9202b';
+  }
+};
+
+/* ---------- tabs ---------- */
+$('tabImages').onclick = () => { $('tabImages').classList.add('on'); $('tabPublish').classList.remove('on'); $('paneImages').classList.remove('hide'); $('panePublish').classList.add('hide'); };
+$('tabPublish').onclick = () => { $('tabPublish').classList.add('on'); $('tabImages').classList.remove('on'); $('panePublish').classList.remove('hide'); $('paneImages').classList.add('hide'); };
+
+/* ---------- state ---------- */
+let content = null, contentSha = null;
+let removed = new Set();          // file paths to delete
+let added = [];                   // {file, bytes, w, h, what}
+let captions = {};                // file -> what
+let current = null;               // {sectionIndex, projectIndex}
+let dirty = false;
+function markDirty() { dirty = true; $('dirty').textContent = 'فيه تغييرات مش محفوظة'; $('dirty').style.color = '#c9202b'; }
+function clearDirty() { dirty = false; $('dirty').textContent = 'مفيش تغييرات'; $('dirty').style.color = ''; }
+
+/* ---------- load ---------- */
+async function loadContent() {
+  const r = await getJson('data/content.json');
+  content = r.data; contentSha = r.sha;
+  removed = new Set(); added = []; captions = {}; clearDirty();
+  const sel = $('project');
+  sel.innerHTML = '';
+  content.sections.forEach((s, si) => {
+    const g = document.createElement('optgroup');
+    g.label = s.en;
+    s.projects.forEach((p, pi) => {
+      const o = document.createElement('option');
+      o.value = si + ':' + pi;
+      o.textContent = (p.name || p.client) + ' — ' + p.pieces.length + ' صورة';
+      g.appendChild(o);
+    });
+    sel.appendChild(g);
+  });
+  if (!sel.options.length) { $('projInfo').textContent = 'مفيش مشاريع في content.json'; return; }
+  current = sel.value.split(':').map(Number);
+  render();
+}
+$('reload').onclick = () => { if (dirty && !confirm('هتفقد التغييرات اللي مش محفوظة. تكمل؟')) return; loadContent().catch(err => log($('log1'), 'خطأ: ' + err.message)); };
+$('project').onchange = (e) => { current = e.target.value.split(':').map(Number); render(); };
+
+function project() { return content.sections[current[0]].projects[current[1]]; }
+function folderOf(p) {
+  const withFolder = p.pieces.find((x) => x.file.indexOf('f/') === 0);
+  if (withFolder) return withFolder.file.split('/').slice(0, 2).join('/');
+  return 'f/' + slugify(p.name || p.client);
+}
+
+function render() {
+  const p = project();
+  $('projInfo').textContent = p.client + ' — ' + p.pieces.length + ' صورة، الفولدر: ' + folderOf(p);
+  const grid = $('grid');
+  grid.innerHTML = '';
+  p.pieces.forEach((piece) => {
+    if (removed.has(piece.file)) return;
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.src = RAW + 'photos/' + piece.file + '?v=' + Date.now();
+    img.alt = piece.what || '';
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const cap = document.createElement('input');
+    cap.type = 'text';
+    cap.value = captions[piece.file] !== undefined ? captions[piece.file] : (piece.what || '');
+    cap.placeholder = 'العنوان تحت الصورة';
+    cap.oninput = () => { captions[piece.file] = cap.value; markDirty(); };
+    const nm = document.createElement('span');
+    nm.className = 'nm';
+    nm.textContent = piece.file.split('/').pop() + ' · ' + piece.w + '×' + piece.h;
+    const del = document.createElement('button');
+    del.className = 'danger small';
+    del.textContent = 'حذف';
+    del.onclick = () => {
+      if (!confirm('حذف الصورة «' + (piece.what || piece.file) + '» من المشروع والموقع؟')) return;
+      removed.add(piece.file);
+      markDirty();
+      render();
+    };
+    meta.append(cap, nm, del);
+    tile.append(img, meta);
+    grid.appendChild(tile);
+  });
+  if (!grid.children.length) grid.innerHTML = '<p class="muted">مفيش صور في المشروع ده.</p>';
+
+  const ng = $('newGrid');
+  ng.innerHTML = '';
+  added.forEach((a, i) => {
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(new Blob([a.bytes], { type: 'image/webp' }));
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const cap = document.createElement('input');
+    cap.type = 'text';
+    cap.value = a.what;
+    cap.oninput = () => { a.what = cap.value; };
+    const nm = document.createElement('span');
+    nm.className = 'nm';
+    nm.textContent = 'جديدة · ' + a.w + '×' + a.h;
+    const del = document.createElement('button');
+    del.className = 'danger small';
+    del.textContent = 'إزالة';
+    del.onclick = () => { added.splice(i, 1); markDirty(); render(); };
+    meta.append(cap, nm, del);
+    tile.append(img, meta);
+    ng.appendChild(tile);
+  });
+}
+
+/* ---------- add files ---------- */
+async function toWebp(file, max) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
+  const w = Math.round(bitmap.width * scale), h = Math.round(bitmap.height * scale);
+  const cv = document.createElement('canvas');
+  cv.width = w; cv.height = h;
+  cv.getContext('2d').drawImage(bitmap, 0, 0, w, h);
+  const blob = await new Promise((res) => cv.toBlob(res, 'image/webp', 0.88));
+  return { bytes: new Uint8Array(await blob.arrayBuffer()), w, h };
+}
+$('addFiles').onchange = async (e) => {
+  const files = Array.from(e.target.files || []);
+  const p = project();
+  const folder = folderOf(p);
+  let next = 1;
+  try {
+    const list = await api(`/repos/${OWNER}/${REPO}/contents/photos/${folder}?ref=${BRANCH}`);
+    if (Array.isArray(list)) list.forEach((f) => { const m = /^(\d+)\./.exec(f.name); if (m) next = Math.max(next, Number(m[1]) + 1); });
+  } catch (err) { /* folder may not exist yet */ }
+  for (const f of files) {
+    const out = await toWebp(f, 1600);
+    added.push({ file: folder + '/' + pad2(next) + '.webp', bytes: out.bytes, w: out.w, h: out.h, what: p.name || p.client });
+    next += 1;
+  }
+  markDirty();
+  render();
+  e.target.value = '';
+};
+
+/* ---------- save ---------- */
+$('save').onclick = async () => {
+  const btn = $('save');
+  btn.disabled = true;
+  const lg = $('log1');
+  try {
+    const p = project();
+    log(lg, 'المشروع: ' + (p.name || p.client));
+    for (const file of removed) {
+      await deletePath('photos/' + file, 'portfolio: remove ' + file);
+      log(lg, 'اتحذفت ' + file);
+    }
+    for (const a of added) {
+      await putBytes('photos/' + a.file, a.bytes, 'portfolio: add ' + a.file);
+      log(lg, 'اتضافت ' + a.file);
+    }
+    // rebuild this project's pieces
+    const keep = p.pieces.filter((x) => !removed.has(x.file)).map((x) => ({
+      file: x.file,
+      what: captions[x.file] !== undefined ? captions[x.file] : x.what,
+      w: x.w, h: x.h,
+    }));
+    added.forEach((a) => keep.push({ file: a.file, what: a.what, w: a.w, h: a.h }));
+    p.pieces = keep;
+    if (p.cover && removed.has(p.cover.file)) p.cover = keep[0] ? { file: keep[0].file, what: keep[0].what, w: keep[0].w, h: keep[0].h } : undefined;
+    if (p.hero && removed.has(p.hero.file)) p.hero = undefined;
+    await putJson('data/content.json', content, 'portfolio: update ' + (p.name || p.client), contentSha);
+    log(lg, 'اتحفظ content.json');
+    const fresh = await getJson('data/content.json');
+    content = fresh.data; contentSha = fresh.sha;
+    removed = new Set(); added = []; captions = {}; clearDirty();
+    render();
+    log(lg, 'خلص. الموقع هيتحدث خلال دقيقة: ' + SITE);
+  } catch (err) {
+    log(lg, 'خطأ: ' + err.message);
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+/* ---------- publish whole site ---------- */
+function readFolder(input) {
+  const files = Array.from(input.files || []);
+  const out = [];
+  files.forEach((f) => {
+    const rel = (f.webkitRelativePath || f.name).split('/').slice(1).join('/');
+    if (!rel) return;
+    out.push({ path: rel, file: f });
+  });
+  return out;
+}
+$('siteFolder').onchange = (e) => {
+  const files = readFolder(e.target);
+  const bytes = files.reduce((n, f) => n + f.file.size, 0);
+  log($('log2'), files.length + ' ملف · ' + (bytes / 1048576).toFixed(1) + ' ميجا');
+};
+$('publish').onclick = async () => {
+  const btn = $('publish'), lg = $('log2');
+  const files = readFolder($('siteFolder'));
+  if (!files.length) { log(lg, 'اختار فولدر الموقع الأول.'); return; }
+  btn.disabled = true;
+  try {
+    const blobs = [];
+    const queue = files.slice();
+    const workers = Array.from({ length: 6 }, async () => {
+      while (queue.length) {
+        const item = queue.shift();
+        const buf = new Uint8Array(await item.file.arrayBuffer());
+        const blob = await api(`/repos/${OWNER}/${REPO}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: b64encode(buf), encoding: 'base64' }) });
+        blobs.push({ path: item.path, mode: '100644', type: 'blob', sha: blob.sha });
+        if (blobs.length % 25 === 0) log(lg, 'اترفع ' + blobs.length + '/' + files.length);
+      }
+    });
+    await Promise.all(workers);
+    // .nojekyll so GitHub Pages serves the folder as-is
+    if (!blobs.some((b) => b.path === '.nojekyll')) {
+      const blob = await api(`/repos/${OWNER}/${REPO}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: b64encode(new Uint8Array(0)), encoding: 'base64' }) });
+      blobs.push({ path: '.nojekyll', mode: '100644', type: 'blob', sha: blob.sha });
+    }
+    log(lg, 'بنعمل الكوميت…');
+    const tree = await api(`/repos/${OWNER}/${REPO}/git/trees`, { method: 'POST', body: JSON.stringify({ tree: blobs }) });
+    let parents = [];
+    try {
+      const ref = await api(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`);
+      parents = [ref.object.sha];
+    } catch (e) { /* empty repo */ }
+    const commit = await api(`/repos/${OWNER}/${REPO}/git/commits`, { method: 'POST', body: JSON.stringify({ message: 'portfolio: publish site', tree: tree.sha, parents }) });
+    if (parents.length) {
+      await api(`/repos/${OWNER}/${REPO}/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: true }) });
+    } else {
+      await api(`/repos/${OWNER}/${REPO}/git/refs`, { method: 'POST', body: JSON.stringify({ ref: 'refs/heads/' + BRANCH, sha: commit.sha }) });
+    }
+    log(lg, 'اتعمل الكوميت ' + commit.sha.slice(0, 7));
+    try {
+      await api(`/repos/${OWNER}/${REPO}/pages`, { method: 'POST', body: JSON.stringify({ source: { branch: BRANCH, path: '/' } }) });
+      log(lg, 'GitHub Pages اتفعّل.');
+    } catch (e) {
+      log(lg, 'ملاحظة Pages: ' + e.message);
+      log(lg, 'لو لسه مقفول: Settings ← Pages ← Source: Deploy from a branch ← main / (root) ← Save');
+    }
+    log(lg, 'الموقع: ' + SITE + ' (ممكن ياخد دقيقة)');
+  } catch (err) {
+    log(lg, 'خطأ: ' + err.message);
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+/* ---------- boot ---------- */
+if (token) {
+  api(`/repos/${OWNER}/${REPO}`)
+    .then((r) => { $('connState').textContent = 'متصل بـ ' + r.full_name; $('connState').style.color = '#1a7f37'; return loadContent(); })
+    .catch((e) => { $('connState').textContent = 'فشل: ' + e.message; $('connState').style.color = '#c9202b'; });
+}
+</script>
+</body>
+</html>
