@@ -173,6 +173,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  direction: ltr;
   font-family: var(--font-serif);
   font-size: 15px;
   line-height: 1;
