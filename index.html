@@ -1,11 +1,88 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Eslam Ali - Senior Graphic Designer</title>
-    <script type="module" crossorigin src="./assets/index-CTQ29Dfu.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CmJvFM1g.css">
+    <title>Eslam Ali — Senior Graphic Designer · Brand, Packaging & Print</title>
+    <meta
+      name="description"
+      content="Senior Graphic Designer based in Muscat, Oman with 10+ years of experience in bilingual Arabic & English brand identity, packaging, large-format print, and social campaigns across the GCC and Egypt."
+    />
+    <link rel="canonical" href="https://esl4mali.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://esl4mali.github.io/" />
+    <meta property="og:title" content="Eslam Ali — Senior Graphic Designer" />
+    <meta
+      property="og:description"
+      content="Brand identity, packaging, exhibition print, and bilingual Arabic/English campaigns for luxury perfume, specialty food, and skincare brands across Oman, the Gulf, and Egypt."
+    />
+    <meta property="og:image" content="https://esl4mali.github.io/og-image.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Eslam Ali — Senior Graphic Designer" />
+    <meta
+      name="twitter:description"
+      content="Brand identity, packaging, print & social design in Arabic and English — Muscat, Oman."
+    />
+    <meta name="twitter:image" content="https://esl4mali.github.io/og-image.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Eslam Ali",
+        "jobTitle": "Senior Graphic Designer",
+        "url": "https://esl4mali.github.io/",
+        "email": "mailto:esl4mali@gmail.com",
+        "telephone": "+96876677909",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Muscat",
+          "addressCountry": "OM"
+        },
+        "sameAs": [
+          "https://behance.net/esl4mali",
+          "https://www.linkedin.com/in/eslamaliibrahim",
+          "https://www.instagram.com/esl4mali",
+          "https://x.com/EslamAliIB",
+          "https://github.com/Esl4mali"
+        ]
+      }
+    </script>
+
+    <!-- Prevent theme or RTL flash before first paint -->
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var t = params.get('theme') || localStorage.getItem('ea-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+
+          var l = params.get('lang') || localStorage.getItem('ea-lang') || 'en';
+          if (l !== 'ar' && l !== 'en') l = 'en';
+          document.documentElement.setAttribute('lang', l);
+          document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-Cy96ngdJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DNX3V_Oh.css">
   </head>
   <body>
     <div id="root"></div>
