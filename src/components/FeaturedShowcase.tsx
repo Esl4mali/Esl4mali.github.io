@@ -20,7 +20,7 @@ export function FeaturedShowcase({ lang }: { lang: Lang }) {
         <div className="featured-grid">
           {featured.map((project) => (
             <a key={project.slug} className="featured-card" href={`#/project/${project.slug}`}>
-              <div className={`featured-media${project.coverContain ? ' is-contain' : ''}`}>
+              <div className="featured-media">
                 <img
                   src={project.cover.thumb}
                   width={project.cover.w}

@@ -15,7 +15,6 @@ export interface Project {
   slug: string;
   category: ProjectCategory;
   featured?: boolean;
-  coverContain?: boolean;
   client: string;
   agency?: string;
   year: string;
@@ -52,12 +51,10 @@ function piece(folder: string, file: string, captionEn: string, captionAr: strin
 }
 
 export const PROJECTS: Project[] = [
-  // 1. AL RAWNAQ — Identity (2026, Featured)
+  // 1. AL RAWNAQ — Identity (2026)
   {
     slug: 'al-rawnaq-identity',
     category: 'identity',
-    featured: true,
-    coverContain: true,
     client: 'AL RAWNAQ Perfumes',
     year: '2026',
     title: {
@@ -84,7 +81,7 @@ export const PROJECTS: Project[] = [
       en: 'Unified every retail touchpoint across four GCC markets under one unmistakable emerald-and-gold system.',
       ar: 'توحيد كافة نقاط التواصل والطباعة للعلامة عبر أربع أسواق خليجية ضمن نظام بصري متماسك.',
     },
-    cover: piece('al-rawnaq-identity', '01', 'AL RAWNAQ Brand Guidelines cover', 'غلاف دليل الهوية البصرية للرونق'),
+    cover: piece('al-rawnaq-identity', 'cover-4x3', 'AL RAWNAQ Brand Guidelines 4:3 showcase', 'عرض دليل الهوية البصرية للرونق'),
     pieces: [
       piece('al-rawnaq-identity', '01', 'AL RAWNAQ Brand Guidelines system', 'نظام ودليل الهوية البصرية للرونق'),
       piece('al-rawnaq-identity', '02', 'Company Profile — "Essence Rooted in Oman"', 'الملف التعريفي للشركة — فخامة تبدأ من الأصل'),
@@ -95,10 +92,11 @@ export const PROJECTS: Project[] = [
     ],
   },
 
-  // 2. AL RAWNAQ — Packaging (2026)
+  // 2. AL RAWNAQ — Packaging (2026, Featured)
   {
     slug: 'al-rawnaq-packaging',
     category: 'packaging',
+    featured: true,
     client: 'AL RAWNAQ Perfumes',
     year: '2026',
     title: {
@@ -125,7 +123,7 @@ export const PROJECTS: Project[] = [
       en: 'Six distinct SKUs engineered with consistent hierarchy, QR/regulatory compliance, and cohesive shelf presence.',
       ar: 'ستة منتجات متكاملة بهوية رف واضحة ومتوافقة تماماً مع متطلبات الطباعة والتشريعات.',
     },
-    cover: piece('al-rawnaq-packaging', '01', 'Qimmah 120ml perfume carton', 'علبة عطر قمة 120 مل'),
+    cover: piece('al-rawnaq-packaging', 'cover-4x3', 'AL RAWNAQ Oud & Mist packaging showcase', 'عرض تغليف عطور ومعطرات الرونق'),
     pieces: [
       piece('al-rawnaq-packaging', '01', 'Qimmah 120ml luxury carton', 'علبة عطر قمة 120 مل'),
       piece('al-rawnaq-packaging', '02', 'Mamnoon 120ml perfume box', 'علبة عطر ممنون 120 مل'),
@@ -167,7 +165,7 @@ export const PROJECTS: Project[] = [
       en: 'Delivered a full retail & hospitality family carried smoothly into physical production and video campaigns.',
       ar: 'بناء عائلة منتجات متكاملة تم تنفيذها فعلياً في الإنتاج الفعلي وحملات الفيديو التسويقية.',
     },
-    cover: piece('thannah-packaging', '03', 'Thannah Clove Saudi Coffee box', 'علبة قهوة ثنة بالقرنفل'),
+    cover: piece('thannah-packaging', 'cover-4x3', 'Thannah Saudi Coffee packaging showcase', 'عرض تغليف قهوة ثنة السعودية'),
     video: {
       src: './media/thannah-packaging/thannah-reel.mp4',
       poster: './media/thannah-packaging/thannah-reel-poster.webp',
@@ -193,11 +191,54 @@ export const PROJECTS: Project[] = [
     ],
   },
 
-  // 4. Eden — Identity (2025-2026)
+  // 4. Qyam Consultations — Identity (2026, Featured + NEW)
+  {
+    slug: 'qyam-identity',
+    category: 'identity',
+    featured: true,
+    client: 'Qyam Consultations',
+    year: '2026',
+    title: {
+      en: 'Corporate Brand Identity System & Executive Stationery',
+      ar: 'نظام الهوية البصرية والتطبيقات المؤسسية — شركة قيام للاستشارات',
+    },
+    summary: {
+      en: 'Comprehensive corporate identity architecture for Qyam Consultations — defining logomark structure, bilingual typography, navy-and-gold color hierarchy, pattern language, and formal executive letterhead.',
+      ar: 'بناء الهوية البصرية الكاملة لشركة قيام للاستشارات — يشمل فلسفة الشعار، الأنظمة الهندسية والخطية ثنائية اللغة، لوحة الألوان الكحلية والذهبية، والورق الرسمي للشركة.',
+    },
+    role: {
+      en: 'Senior Brand Identity Designer',
+      ar: 'مصمم الهوية البصرية الأول',
+    },
+    deliverables: {
+      en: 'Brand Identity Deck, Logo Grid, Color & Typography Rules, Official Letterhead',
+      ar: 'دليل الهوية البصرية، شبكة الشعار، نظام الألوان والخطوط، الورق الرسمي',
+    },
+    markets: {
+      en: 'Oman & GCC Consulting Sector',
+      ar: 'سلطنة عُمان وقطاع الاستشارات الخليجي',
+    },
+    outcome: {
+      en: 'Positioned Qyam with an authoritative, executive visual system built for proposals, government tenders, and board presentations.',
+      ar: 'منح شركة قيام حضوراً مؤسسياً رصيناً متكاملاً يدعم عروض المناقصات والتقارير الإدارية.',
+    },
+    cover: piece('qyam-identity', 'cover-4x3', 'Qyam Consultations identity & letterhead showcase', 'عرض هوية شركة قيام للاستشارات والورق الرسمي'),
+    pieces: [
+      piece('qyam-identity', '01', 'Qyam Consultations Brand Identity manual cover', 'غلاف دليل الهوية البصرية لشركة قيام'),
+      piece('qyam-identity', '02', 'Brand vision, positioning & strategic essence', 'الرؤية الاستراتيجية وهوية العلامة'),
+      piece('qyam-identity', '03', 'Logomark concept & geometric derivation', 'فكرة الشعار والبناء الهندسي'),
+      piece('qyam-identity', '04', 'Clear-space, minimum sizing & lockup variations', 'قواعد المساحات الآمنة وتطبيقات الشعار'),
+      piece('qyam-identity', '05', 'Primary navy, gold & neutral color palette', 'نظام الألوان الرسمي للعلامة'),
+      piece('qyam-identity', '06', 'Arabic & English corporate typography hierarchy', 'تدرج الخطوط العربية والإنجليزية المعتمد'),
+      piece('qyam-identity', '07', 'Pattern system & visual application boards', 'النقوش والأنماط وتطبيقات الهوية'),
+      piece('qyam-identity', '08', 'Executive A4 letterhead & stationery layout', 'تصميم الورق الرسمي A4 للشركة'),
+    ],
+  },
+
+  // 5. Eden — Identity (2025-2026)
   {
     slug: 'eden-identity',
     category: 'identity',
-    coverContain: true,
     client: 'Eden Fragrances',
     year: '2025–2026',
     title: {
@@ -224,7 +265,7 @@ export const PROJECTS: Project[] = [
       en: 'Established a luminous botanical-luxury aesthetic that scales seamlessly from embossed packaging to 3-meter mall columns.',
       ar: 'تأسيس هوية عطرية راقية تحافظ على قوتها من النقش البارز على العلب حتى أعمدة المجمعات التجارية.',
     },
-    cover: piece('eden-identity', '01', 'Eden Brand Guidelines cover', 'غلاف دليل الهوية البصرية لعطور إيدن'),
+    cover: piece('eden-identity', 'cover-4x3', 'Eden Fragrances brand showcase', 'عرض هوية عطور إيدن'),
     pieces: [
       piece('eden-identity', '01', 'Eden Brand Guidelines cover', 'غلاف دليل الهوية البصرية لعطور إيدن'),
       piece('eden-identity', '02', 'Eden Brand Profile presentation', 'الملف التعريفي لعلامة إيدن'),
@@ -263,7 +304,7 @@ export const PROJECTS: Project[] = [
       en: 'Translated the fragrance pyramid concept directly into structural packaging and tactile VIP print pieces.',
       ar: 'تحويل مفهوم الهرم العطري إلى تصميم تغليف هندسي متفرد وتجربة فتح مميزة للعملاء.',
     },
-    cover: piece('eden-packaging', '02', 'Spicy Rouge pyramid fragrance box', 'العلبة الهرمية لعطر Spicy Rouge'),
+    cover: piece('eden-packaging', 'cover-4x3', 'Eden Spicy Rouge pyramid & scent card showcase', 'عرض تغليف وعلب عطور إيدن'),
     pieces: [
       piece('eden-packaging', '02', 'Spicy Rouge pyramid fragrance box', 'العلبة الهرمية لعطر Spicy Rouge'),
       piece('eden-packaging', '01', 'Hanging scent-notes card', 'بطاقة النوتات العطرية المعلقة'),
@@ -273,48 +314,131 @@ export const PROJECTS: Project[] = [
     ],
   },
 
-  // 6. Sard Studio — Brand Guidelines & Profiles (2025-2026, NEW!)
+  // 7. Dida Underwear — Brand Identity & Packaging (2025-2026, Split & Expanded)
   {
-    slug: 'sard-brand-identities',
+    slug: 'dida-brand',
     category: 'identity',
-    coverContain: true,
-    client: 'Multiple Brands (Dida · Le Sultana · FIT · Le Emris)',
+    client: 'Dida Underwear',
     agency: 'Sard Studio',
     year: '2025–2026',
     title: {
-      en: 'Brand Guidelines, Monograms & Corporate Profiles',
-      ar: 'أدلة الهوية والشعارات والملفات التعريفية للشركات',
+      en: 'Lingerie Rebrand Guidelines, Stationery & Retail Carrier Bag',
+      ar: 'إعادة تصميم هوية Dida — دليل العلامة والمطبوعات وحقيبة التسوق',
     },
     summary: {
-      en: 'Multi-client identity work developed with Sard Studio: Dida Underwear rebrand and grid guidelines, Le Sultana cosmetics monogram and boutique visuals, Le Emris emblem presentation, and Future IT (FIT) 2026 Smart Home Company Profile.',
-      ar: 'مجموعة هويات بصرية عبر سرد ستوديو: إعادة تصميم وهوية Dida Underwear بدليل إرشادي كامل، هوية وتغليف مستحضرات Le Sultana، شعار Le Emris، والملف التعريفي لعام 2026 لشركة Future IT للأنظمة الذكية.',
+      en: 'Complete brand re-architecture for Dida Underwear via Sard Studio — uniting the custom wordmark with an infinity detail, construction grid, usage guidelines, pastel-pink palette, business card face, and branded retail carrier bag.',
+      ar: 'إعادة بناء كاملة لهوية علامة Dida بالتعاون مع سرد ستوديو — تشمل الشعار المدمج برمز اللانهاية، الشبكة الهندسية، قواعد الاستخدام والخطوط، لوحة الألوان الوردية، بطاقة العمل، وحقيبة التسوق.',
     },
     role: {
-      en: 'Senior Brand Identity Designer (Agency)',
-      ar: 'مصمم هوية أول (بالتعاون مع الوكالة)',
+      en: 'Senior Brand Identity Designer (via Sard Studio)',
+      ar: 'مصمم هوية أول (عبر سرد ستوديو)',
     },
     deliverables: {
-      en: 'Logo Construction Grids, Brand Books, Corporate Profiles, Packaging Previews',
-      ar: 'شبكات بناء الشعار، أدلة الهوية، ملفات الشركات، تطبيقات التغليف',
+      en: 'Brand Book, Wordmark Grid, Color & Typography Rules, Business Card, Carrier Bag',
+      ar: 'دليل الهوية، شبكة الشعار، نظام الألوان والخطوط، بطاقة العمل، حقيبة التسوق',
     },
     markets: {
-      en: 'Saudi Arabia & Egypt',
-      ar: 'المملكة العربية السعودية ومصر',
+      en: 'Egypt & Regional Retail',
+      ar: 'مصر وأسواق التجزئة الإقليمية',
     },
     outcome: {
-      en: 'Delivered four distinct brand languages spanning fashion, cosmetics, luxury retail, and smart-building technology.',
-      ar: 'إنجاز أربع هويات متباينة المجالات من الأزياء والتجميل إلى حلول المنازل الذكية.',
+      en: 'Delivered a modern feminine identity carried cleanly from garment tags and business cards to in-store packaging bags.',
+      ar: 'هوية عصرية ناعمة متناسقة من ملصقات الملابس وبطاقات العمل وحتى حقائب المتجر.',
     },
-    cover: piece('sard-identities', '02-dida-logo', 'Dida rebrand wordmark & infinity detail', 'شعار Dida الجديد بتكامل رمز اللانهاية'),
+    cover: piece('dida-brand', 'cover-4x3', 'Dida Underwear Brand Guidelines showcase', 'عرض دليل الهوية البصرية لعلامة Dida'),
     pieces: [
-      piece('sard-identities', '01-dida-cover', 'Dida Brand Guidelines cover', 'غلاف دليل هوية Dida'),
-      piece('sard-identities', '02-dida-logo', 'Dida primary logo & brand essence', 'شعار Dida الرئيسي على الخلفية الداكنة'),
-      piece('sard-identities', '03-dida-grid', 'Dida typographic grid construction', 'الشبكة الهندسية لبناء شعار Dida'),
-      piece('sard-identities', '04-le-sultana', 'Le Sultana identity, monogram & cosmetics packaging', 'هوية Le Sultana وتطبيقات البوتيك والتغليف'),
-      piece('sard-identities', '05-le-emris', 'Le Emris brand mark presentation', 'عرض الهوية البصرية لعلامة Le Emris'),
-      piece('sard-identities', '06-fit-cover', 'Future IT (FIT) 2026 Company Profile cover', 'غلاف الملف التعريفي لشركة Future IT 2026'),
-      piece('sard-identities', '07-fit-about', 'FIT Company Profile — About, Vision & Mission spread', 'صفحة الرؤية والرسالة لشركة FIT'),
-      piece('sard-identities', '08-fit-services', 'FIT Company Profile — Services & Smart Automation', 'صفحة الخدمات والأنظمة الذكية لشركة FIT'),
+      piece('dida-brand', '01', 'Dida Brand Guidelines cover', 'غلاف دليل هوية Dida'),
+      piece('dida-brand', '02', 'Primary wordmark & infinity emblem on charcoal', 'شعار Dida الرئيسي بتفاصيل رمز اللانهاية'),
+      piece('dida-brand', '03', 'Typographic logomark construction grid', 'الشبكة الهندسية لبناء شعار Dida'),
+      piece('dida-brand', '04', 'Clear space, scale & background usage rules', 'قواعد المساحة الآمنة والاستخدامات على الخلفيات'),
+      piece('dida-brand', '05', 'Primary & display typography pairing', 'نظام الخطوط المعتمد للهوية'),
+      piece('dida-brand', '06', 'Signature blush-pink & dark neutral color system', 'لوحة الألوان الوردية والمحايدة'),
+      piece('dida-brand', '07', 'Brand business card front layout', 'الواجهة الأمامية لبطاقة العمل'),
+      piece('dida-brand', '08', 'Dida cotton underwear navy retail bag', 'حقيبة التسوق الورقية لعلامة Dida'),
+    ],
+  },
+
+  // 8. Future IT (FIT) — 2026 Corporate Profile (Split & Expanded)
+  {
+    slug: 'fit-profile',
+    category: 'identity',
+    client: 'Future IT (FIT)',
+    agency: 'Sard Studio',
+    year: '2026',
+    title: {
+      en: 'Smart Home & Automation 2026 Corporate Profile',
+      ar: 'الملف التعريفي لعام 2026 — شركة Future IT للأنظمة الذكية',
+    },
+    summary: {
+      en: 'Editorial layout and technical information architecture for Future IT (FIT) 2026 Company Profile via Sard Studio — presenting smart-home automation, enterprise ICT solutions, partner ecosystem, and delivered deployments.',
+      ar: 'تصميم وتنسيق الملف التعريفي لعام 2026 لشركة Future IT (FIT) عبر سرد ستوديو — يستعرض حلول المنازل الذكية، البنية التحتية التقنية، الشراكات، وسجل المشاريع المنفذة.',
+    },
+    role: {
+      en: 'Editorial & Corporate Profile Designer (via Sard Studio)',
+      ar: 'مصمم تحرير وملفات تعريف الشركات (عبر سرد ستوديو)',
+    },
+    deliverables: {
+      en: '2026 Company Profile Deck, Infographic Spreads, Service Architecture Layouts',
+      ar: 'ملف الشركة التعريفي 2026، صفحات الخدمات، عروض الأنظمة الذكية',
+    },
+    markets: {
+      en: 'Saudi Arabia & Gulf Tech Sector',
+      ar: 'السعودية وقطاع التقنية الخليجي',
+    },
+    outcome: {
+      en: 'Transformed technical smart-building offerings into a crisp, client-ready sales and partnership deck.',
+      ar: 'تحويل الخدمات التقنية والأنظمة الذكية إلى عرض تقديمي واضح جاهز للمبيعات والشراكات.',
+    },
+    cover: piece('fit-profile', 'cover-4x3', 'Future IT 2026 Company Profile showcase', 'عرض الملف التعريفي لشركة Future IT 2026'),
+    pieces: [
+      piece('fit-profile', '01', 'Future IT (FIT) 2026 Company Profile cover', 'غلاف الملف التعريفي لشركة Future IT 2026'),
+      piece('fit-profile', '02', 'About Us, Vision & Mission spread', 'صفحة من نحن والرؤية والرسالة'),
+      piece('fit-profile', '03', 'Smart Home & Automation services overview', 'صفحة خدمات الأتمتة والمنازل الذكية'),
+      piece('fit-profile', '04', 'Core technical solutions & integration scope', 'صفحة الحلول التقنية والتكامل البرمجي'),
+      piece('fit-profile', '05', 'Enterprise architecture & system features', 'صفحة مميزات البنية والأنظمة المتكاملة'),
+      piece('fit-profile', '06', 'Selected deployments & technology partners', 'نماذج المشاريع المنفذة والشركاء'),
+      piece('fit-profile', '07', 'Corporate closing & direct contact spread', 'الصفحة الختامية ومعلومات التواصل'),
+    ],
+  },
+
+  // 9. Elora Skincare — Packaging & Product Catalogue (2026, NEW)
+  {
+    slug: 'elora-skincare',
+    category: 'packaging',
+    client: 'Elora Skincare',
+    year: '2026',
+    title: {
+      en: '2025–2026 Skincare Packaging, Web Banner & Product Catalogue',
+      ar: 'تغليف منتجات Elora وكتالوج العناية بالبشرة ولافتة المتجر',
+    },
+    summary: {
+      en: 'Clean botanical skincare brand presentation for Elora — pairing amber-glass jar 3D product mockups and an editorial storefront hero banner with a multi-spread 2025 skincare & facial mask product catalogue.',
+      ar: 'تصميم عرض متكامل لعلامة Elora للعناية بالبشرة — يجمع بين نموذج العبوة الزجاجية العنبرية، بانر المتجر الإلكتروني، وصفحات كتالوج 2025 لمنتجات العناية والأقنعة العلاجية.',
+    },
+    role: {
+      en: 'Packaging & Catalogue Designer',
+      ar: 'مصمم التغليف والكتالوج',
+    },
+    deliverables: {
+      en: 'Amber Jar Label Mockup, Storefront Web Banner, Product Catalogue Spreads',
+      ar: 'تغليف ونموذج العبوة، بانر المتجر الإلكتروني، صفحات كتالوج المنتجات',
+    },
+    markets: {
+      en: 'GCC Skincare & Pharmacy Retail',
+      ar: 'أسواق التجميل والصيدليات بالخليج',
+    },
+    outcome: {
+      en: 'Unified Elora’s hero treatment jars and mask lines under one cohesive editorial beauty catalogue.',
+      ar: 'توحيد عرض مستحضرات Elora وخطوط الأقنعة ضمن كتالوج تجميلي أنيق ومتناسق.',
+    },
+    cover: piece('elora-skincare', 'cover-4x3', 'Elora Skincare amber jar & catalogue showcase', 'عرض عبوة وكتالوج منتجات Elora للعناية بالبشرة'),
+    pieces: [
+      piece('elora-skincare', '01', 'Elora Nutella Mask amber jar packaging mockup', 'نموذج تغليف العبوة العنبرية لقناع Elora'),
+      piece('elora-skincare', '02', 'E-commerce hero collection web banner', 'بانر المتجر الإلكتروني لمجموعة Elora'),
+      piece('elora-skincare', '03', 'Elora 2025 Product Catalogue cover', 'غلاف كتالوج منتجات Elora 2025'),
+      piece('elora-skincare', '04', 'Brand story & skincare philosophy page', 'صفحة قصة العلامة وفلسفة العناية بالبشرة'),
+      piece('elora-skincare', '05', 'Hydreva hydration range catalogue spread', 'صفحة مجموعة Hydreva للترطيب العميق'),
+      piece('elora-skincare', '06', 'Rejevo & treatment masks catalogue spread', 'صفحة مجموعة Rejevo والأقنعة العلاجية'),
     ],
   },
 
@@ -348,7 +472,7 @@ export const PROJECTS: Project[] = [
       en: 'Harmonized nine varied container formats into clear color-coded sub-lines ready for mass manufacturing.',
       ar: 'توحيد تسعة أحجام وعبوات مختلفة ضمن تصنيف لوني واضح جاهز للتصنيع التجاري.',
     },
-    cover: piece('oso-packaging', '01', 'OSO 2.5kg washing powder tub', 'عبوة مسحوق غسيل أوسو 2.5 كجم'),
+    cover: piece('oso-packaging', 'cover-4x3', 'OSO & Hoito 9-SKU packaging showcase', 'عرض خط تغليف أوسو وهويتو'),
     pieces: [
       piece('oso-packaging', '01', 'OSO 2.5kg washing powder tub', 'عبوة مسحوق غسيل أوسو 2.5 كجم'),
       piece('oso-packaging', '02', 'OSO Kids Passion 50ml mist', 'بخاخ الأطفال Kids Passion 50 مل'),
@@ -392,7 +516,7 @@ export const PROJECTS: Project[] = [
       en: 'Elevated shelf elegance across five beauty SKUs with clean bilingual typography.',
       ar: 'إبراز أناقة العرض عبر خمسة منتجات تجميل بتوزيع خطي متوازن بالعربية والإنجليزية.',
     },
-    cover: piece('gloly-packaging', '01', 'Amande Turkish Rose Body Mist', 'معطر الجسم Amande بالورد التركي'),
+    cover: piece('gloly-packaging', 'cover-4x3', 'Gloly beauty packaging showcase', 'عرض تغليف مستحضرات قلولي'),
     pieces: [
       piece('gloly-packaging', '01', 'Amande Turkish Rose Body Mist', 'معطر الجسم Amande بالورد التركي'),
       piece('gloly-packaging', '02', 'Amande Satin Oud Shower Gel', 'جل استحمام Amande برائحة العود الساتان'),
@@ -402,91 +526,177 @@ export const PROJECTS: Project[] = [
     ],
   },
 
-  // 9. Sard Studio — Packaging (2025)
+  // 12. Hala Olive Oil — Packaging & Web Banners (2025, Split & Expanded)
   {
-    slug: 'sard-packaging',
+    slug: 'hala-olive',
     category: 'packaging',
-    client: 'Hala Olive Oil & Dida',
+    client: 'Hala Olive Oil',
     agency: 'Sard Studio',
     year: '2025',
     title: {
-      en: 'Hala Extra Virgin Olive Oil Tins & Dida Retail Bag',
-      ar: 'عبوات زيت زيتون هلا المعدنية وحقيبة تسوق Dida',
+      en: 'Extra Virgin Olive Oil Tins, Web Banners & Brand Proposal',
+      ar: 'عبوات زيت زيتون هلا المعدنية وبانرات المتجر وملف العرض',
     },
     summary: {
-      en: 'Export-grade 3L and 10L olive oil tin packaging featuring botanical illustration and multilingual compliance panels, paired with Dida’s navy retail carrier bag.',
-      ar: 'تصميم عبوات صفيح زيت الزيتون البكر الممتاز سعة 3 و10 لتر برسوم توضيحية وبيانات غذائية متعددة اللغات، إلى جانب حقيبة تسوق Dida.',
+      en: 'Export-grade 3L and 10L olive oil metal tins via Sard Studio featuring olive-branch botanical illustrations and multilingual compliance panels, expanded with e-commerce promotional banners and visual identity proposal boards.',
+      ar: 'تصميم عبوات صفيح زيت الزيتون البكر الممتاز سعة 3 و10 لتر بالتعاون مع سرد ستوديو، متكاملة مع لوحات البيانات الغذائية ثنائية اللغة وبانرات المتجر الإلكتروني وملف مقترح الهوية.',
     },
     role: {
-      en: 'Packaging Designer (via Sard Studio)',
-      ar: 'مصمم تغليف (عبر سرد ستوديو)',
+      en: 'Senior Packaging Designer (via Sard Studio)',
+      ar: 'مصمم تغليف أول (عبر سرد ستوديو)',
     },
     deliverables: {
-      en: '3L & 10L Metal Tin Artwork, Promotional Banner, Retail Carrier Bag',
-      ar: 'تصميم عبوات صفيح 3 و10 لتر، بانر ترويجي، حقيبة تسوق',
+      en: '3L & 10L Metal Tin Artwork, Nutrition Panels, Web Banners, Brand Proposal',
+      ar: 'عبوات صفيح 3 و10 لتر، لوحات البيانات الغذائية، بانرات ويب، ملف مقترح الهوية',
     },
     markets: {
       en: 'Mediterranean & GCC Export',
       ar: 'التصدير والأسواق الإقليمية',
     },
     outcome: {
-      en: 'Positioned Hala Olive Oil as a heritage gourmet staple with high shelf visibility.',
-      ar: 'تقديم زيت زيتون هلا بمظهر تراثي فاخر يبرز بوضوح على أرفف السوبرماركت.',
+      en: 'Positioned Hala Olive Oil as a heritage gourmet staple with high shelf and digital storefront impact.',
+      ar: 'تقديم زيت زيتون هلا بمظهر تراثي فاخر يحقق حضوراً قوياً على أرفف التجزئة والمتاجر الإلكترونية.',
     },
-    cover: piece('sard-packaging', '01', 'Hala Extra Virgin Olive Oil 3-litre tin', 'عبوة زيت زيتون هلا البكر 3 لتر'),
+    cover: piece('hala-olive', 'cover-4x3', 'Hala Extra Virgin Olive Oil 3L & 10L tins', 'عرض عبوات زيت زيتون هلا البكر 3 و10 لتر'),
     pieces: [
-      piece('sard-packaging', '01', 'Hala Extra Virgin Olive Oil 3L tin', 'عبوة زيت زيتون هلا 3 لتر'),
-      piece('sard-packaging', '02', 'Hala Olive Oil 10L foodservice tin', 'عبوة زيت زيتون هلا 10 لتر'),
-      piece('sard-packaging', '03', '3L tin back panel & nutrition details', 'الوجه الخلفي لعبوة الـ 3 لتر'),
-      piece('sard-packaging', '04', 'Hala Olive promotional web banner', 'بانر الحملة الترويجية لزيت هلا'),
-      piece('sard-packaging', '06', 'Dida cotton underwear retail bag', 'حقيبة تسوق Dida للملابس القطنية'),
+      piece('hala-olive', '01', 'Hala Extra Virgin Olive Oil 3L retail tin', 'عبوة زيت زيتون هلا البكر 3 لتر'),
+      piece('hala-olive', '02', 'Hala Olive Oil 10L foodservice tin', 'عبوة زيت زيتون هلا 10 لتر'),
+      piece('hala-olive', '03', '3L tin back panel & nutrition details', 'الوجه الخلفي لعبوة الـ 3 لتر والبيانات الغذائية'),
+      piece('hala-olive', '04', 'Hala Olive signature promotional banner', 'بانر الحملة الترويجية الرئيسي لزيت هلا'),
+      piece('hala-olive', '05', 'Storefront campaign banner — harvest edition', 'بانر المتجر الإلكتروني — إصدار الحصاد'),
+      piece('hala-olive', '06', 'Storefront campaign banner — culinary range', 'بانر المتجر الإلكتروني — الاستخدام اليومي'),
+      piece('hala-olive', '07', 'Brand packaging concept & bottle proposal board', 'لوحة مقترحات التغليف والزجاجات'),
+      piece('hala-olive', '08', 'Identity typography, label layout & color direction', 'توجه الألوان والخطوط والملصقات'),
     ],
   },
 
-  // 10. iOud — Packaging & Product System (2025)
+  // 13. Le Sultana — Luxury Cosmetics Identity & Boutique (2025-2026, Split & Sliced)
   {
-    slug: 'ioud-packaging',
+    slug: 'le-sultana',
     category: 'packaging',
-    coverContain: true,
+    client: 'Le Sultana',
+    agency: 'Sard Studio',
+    year: '2025–2026',
+    title: {
+      en: 'Luxury Cosmetics Monogram, Boutique Display & Packaging Suite',
+      ar: 'هوية ومونوغرام وتغليف مستحضرات Le Sultana وتصميم البوتيك',
+    },
+    summary: {
+      en: 'High-luxury cosmetics brand presentation for Le Sultana via Sard Studio — uniting a custom crowned S monogram, deep midnight-navy and gold system, illuminated retail boutique counter, perfume bottle box, skincare jars, and lipstick tube packaging.',
+      ar: 'نظام بصري فاخر لعلامة مستحضرات Le Sultana بالتعاون مع سرد ستوديو — يجمع بين الشعار والمونوغرام المتوّج، منصة عرض البوتيك المضيئة، علبة العطر الفاخرة، عبوات العناية، وأحمر الشفاه.',
+    },
+    role: {
+      en: 'Brand & Luxury Packaging Designer (via Sard Studio)',
+      ar: 'مصمم الهوية والتغليف الفاخر (عبر سرد ستوديو)',
+    },
+    deliverables: {
+      en: 'Wordmark & Monogram, Pattern System, Boutique Counter Mockup, Fragrance & Lipstick Packaging',
+      ar: 'الشعار والمونوغرام، النمط، تصور منصة البوتيك، تغليف العطور وأحمر الشفاه',
+    },
+    markets: {
+      en: 'Gulf & Regional Luxury Beauty',
+      ar: 'سوق التجميل الفاخر بالخليج والمنطقة',
+    },
+    outcome: {
+      en: 'Created an opulent cohesive identity spanning retail architecture and tactile gold-trimmed cosmetic packaging.',
+      ar: 'بناء هوية فاخرة متكاملة تمتد من تصميم منصة العرض الداخلية إلى أدق تفاصيل التغليف.',
+    },
+    cover: piece('le-sultana', 'cover-4x3', 'Le Sultana wordmark, crown monogram & pattern', 'شعار ومونوغرام ونمط Le Sultana'),
+    pieces: [
+      piece('le-sultana', '01', 'Primary serif wordmark, crown S monogram & pattern', 'الشعار الرئيسي والمونوغرام المتوّج ونمط العلامة'),
+      piece('le-sultana', '02', 'Illuminated boutique retail display counter', 'تصور منصة عرض البوتيك المضيئة'),
+      piece('le-sultana', '03', 'Pouch, serum, rigid perfume coffret & gold lipstick packaging', 'حقيبة السيروم وعلبة العطر الفاخرة وأحمر الشفاه'),
+    ],
+  },
+
+  // 14. B.Sence — Cosmeceutical Vial Labels, Pre-Peel & Roll-Up (2025-2026, NEW)
+  {
+    slug: 'bsence-print',
+    category: 'print',
+    client: 'B.Sence Cosmeceuticals',
+    year: '2025–2026',
+    title: {
+      en: 'Clinic Roll-Up Stand, Pre-Peel Sleeve & Clinical Ampoule Labels',
+      ar: 'رول أب العيادات وعبوة Pre-Peel وملصقات أمبولات B.Sence الطبية',
+    },
+    summary: {
+      en: 'Print and pharmaceutical cosmetic packaging production for B.Sence — covering a botanical clinic roll-up display stand mockup and print file, dual 35ml Pre-Peel packaging variants, and eight sterile 10ml treatment ampoule labels.',
+      ar: 'تصميم وتنفيذ مطبوعات وملصقات علامة B.Sence للتجميل الطبي — يشمل رول أب العيادات وتطبيقه، نسختي تغليف Pre-Peel سعة 35 مل، وسلسلة من 8 ملصقات أمبولات علاجية معقمة.',
+    },
+    role: {
+      en: 'Packaging & Prepress Production Designer',
+      ar: 'مصمم تغليف وإنتاج مطبوعات',
+    },
+    deliverables: {
+      en: 'Roll-Up Stand (85×200 cm), Pre-Peel 35ml Labels, 8 Sterile 10ml Ampoule Labels',
+      ar: 'رول أب المعارض والعيادات، تغليف Pre-Peel، سلسلة 8 ملصقات أمبولات',
+    },
+    markets: {
+      en: 'Dermatology Clinics & Regional Aesthetics',
+      ar: 'عيادات التجميل والجلدية الإقليمية',
+    },
+    outcome: {
+      en: 'Engineered micro-typography compliance specs across 8 clinical SKUs paired with clean clinic exhibition signage.',
+      ar: 'ضبط الخطوط الدقيقة والبيانات الطبية عبر 8 منتجات مع توحيد حضور المعارض والعيادات.',
+    },
+    cover: piece('bsence-print', 'cover-4x3', 'B.Sence exhibition roll-up display stand', 'عرض رول أب عيادات ومعارض B.Sence'),
+    pieces: [
+      piece('bsence-print', '01', 'Clinic & exhibition roll-up display stand mockup', 'نموذج عرض رول أب معارض وعيادات B.Sence'),
+      piece('bsence-print', '02', 'Final prepress roll-up banner print layout', 'التصميم النهائي للطباعة — رول أب B.Sence'),
+      piece('bsence-print', '03', 'Pre-Peel 35ml Rough & Sensitive skin label variants', 'نسختا تغليف Pre-Peel سعة 35 مل للبشرة'),
+      piece('bsence-print', '04', 'Sterile 10ml vial labels — Scar+, Skin Booster, Glutax & Eye Contour', 'ملصقات أمبولات 10 مل — Scar وSkin Booster وGlutax وEye Contour'),
+      piece('bsence-print', '05', 'Sterile 10ml vial labels — Duta, Stem Cells, DMAE & Lip Rose', 'ملصقات أمبولات 10 مل — Duta وStem Cells وDMAE وLip Rose'),
+    ],
+  },
+
+  // 15. iOud — Packaging, Print & Regional Campaigns (2025, Unified)
+  {
+    slug: 'ioud-brand',
+    category: 'print',
     client: 'Intelligent Oud Co. (iOud)',
     year: '2025',
     title: {
-      en: 'Smart Incense Product Visualization & Desk Calendar',
-      ar: 'عرض منتجات العود الذكي وتصميم تقويم المكتب السنوي',
+      en: 'Smart Oud Packaging Specs, Seasonal Posters & Bahrain Campaigns',
+      ar: 'مواصفات تغليف العود الذكي والبوسترات الموسمية وحملات البحرين',
     },
     summary: {
-      en: 'Technical packaging specification sheets, 3D product visualization for iOud Rosha incense sticks, and a custom 2025 A3 corporate desk calendar.',
-      ar: 'بطاقات المواصفات الفنية والتغليف لأعواد البخور الذكي iOud Rosha، وتصميم تقويم المكتب السنوي A3 لعام 2025.',
+      en: 'Selected 2025 brand execution from six years as Senior Graphic Designer at Intelligent Oud Co. — uniting iOud Rosha box specs, A3 corporate desk calendar, 90×140 cm Founding Day & Eid Al-Adha posters, and Bahrain store campaign visuals.',
+      ar: 'مجموعة مختارة من أعمال 2025 خلال مسيرة ست سنوات في شركة العود الذكي — تشمل لوحة مواصفات وتغليف iOud Rosha، تقويم المكتب السنوي A3، بوسترات يوم التأسيس وعيد الأضحى 90×140 سم، وحملات البحرين.',
     },
     role: {
       en: 'Senior Graphic Designer',
       ar: 'مصمم جرافيك أول',
     },
     deliverables: {
-      en: 'Packaging Spec Sheet, Product Render, A3 Desk Calendar, Seasonal Poster',
-      ar: 'ورقة مواصفات التغليف، عرض المنتج، تقويم A3، بوستر موسمي',
+      en: 'Packaging Spec Sheet, A3 Desk Calendar, 90×140 cm Posters, Bahrain Campaign Posts',
+      ar: 'ورقة مواصفات التغليف، تقويم A3، بوسترات 90×140 سم، تصاميم حملات البحرين',
     },
     markets: {
-      en: 'Saudi Arabia & International',
-      ar: 'السعودية والأسواق الدولية',
+      en: 'Saudi Arabia, Bahrain & International',
+      ar: 'السعودية، البحرين والأسواق الدولية',
     },
     outcome: {
-      en: 'Streamlined factory-to-marketing handoff with exact dimensional spec sheets.',
-      ar: 'تسهيل التواصل بين التصنيع والتسويق عبر لوحات مواصفات وأبعاد دقيقة.',
+      en: 'Bridged factory prepress documentation, retail signage, and GCC seasonal launches under one cohesive system.',
+      ar: 'ربط مواصفات التصنيع المطبعي مع لافتات المتاجر والحملات الموسمية في دول الخليج.',
     },
-    cover: piece('ioud-packaging', '01', 'iOud Rosha product & box visualization', 'لوحة عرض ومواصفات منتج iOud Rosha'),
+    cover: piece('ioud-brand', 'cover-4x3', 'Intelligent Oud packaging, calendar & campaign showcase', 'عرض تغليف وتقويم وحملات شركة العود الذكي'),
     pieces: [
-      piece('ioud-packaging', '01', 'iOud Rosha 16-stick box & spec sheet', 'مواصفات وتغليف علبة iOud Rosha'),
-      piece('ioud-packaging', '02', 'iOud 2025 A3 corporate desk calendar', 'تقويم المكتب السنوي A3 لعام 2025'),
-      piece('ioud-packaging', '03', 'iOud winter seasonal campaign poster', 'بوستر حملة الشتاء للعود الذكي'),
+      piece('ioud-brand', '01', 'iOud Rosha 16-stick box & dimensional spec sheet', 'مواصفات وتغليف علبة iOud Rosha'),
+      piece('ioud-brand', '02', 'iOud 2025 A3 corporate desk calendar', 'تقويم المكتب السنوي A3 لعام 2025'),
+      piece('ioud-brand', '03', 'iOud winter seasonal campaign poster', 'بوستر حملة الشتاء للعود الذكي'),
+      piece('ioud-brand', '04', 'Saudi Founding Day 90×140 cm poster — "Our Story"', 'بوستر يوم التأسيس السعودي 90×140 — يوم بدينا'),
+      piece('ioud-brand', '05', 'Eid Al-Adha Mubarak 90×140 cm in-store poster', 'بوستر تهنئة عيد الأضحى المبارك 90×140'),
+      piece('ioud-brand', '06', 'Hamsat Al Oud social campaign visual', 'تصميم حملة همسة العود'),
+      piece('ioud-brand', '07', 'Bahrain expansion & travel campaign visual I', 'تصميم حملة iOud في البحرين — النسخة الأولى'),
+      piece('ioud-brand', '08', 'Bahrain expansion & smart oud campaign visual II', 'تصميم حملة iOud في البحرين — النسخة الثانية'),
+      piece('ioud-brand', '09', 'Eid Al-Adha 2025 celebratory campaign artwork', 'تصميم تهنئة وحملة عيد الأضحى 2025'),
     ],
   },
 
-  // 11. AL RAWNAQ — Print & GCC Campaigns (2026, Featured)
+  // 16. AL RAWNAQ — Print & GCC Campaigns (2026)
   {
     slug: 'al-rawnaq-print',
     category: 'print',
-    featured: true,
     client: 'AL RAWNAQ Perfumes',
     year: '2026',
     title: {
@@ -513,7 +723,7 @@ export const PROJECTS: Project[] = [
       en: 'Delivered high-visibility street and mall presence tailored to each Gulf market’s national occasions.',
       ar: 'حضور بصري لافت في الشوارع والمولات مخصص لكل مناسبة وطنية في دول الخليج الأربع.',
     },
-    cover: piece('al-rawnaq-print', '01', 'Oman National Day outdoor banner', 'بانر العيد الوطني العُماني'),
+    cover: piece('al-rawnaq-print', 'cover-4x3', 'AL RAWNAQ Muscat & GCC outdoor campaigns', 'عرض حملات المطبوعات للرونق بالخليج'),
     pieces: [
       piece('al-rawnaq-print', '01', 'Oman National Day storefront banner', 'بانر اليوم الوطني العُماني'),
       piece('al-rawnaq-print', '06', 'Grand Opening site hoarding — Muscat', 'لوحة الافتتاح الكبرى — مسقط'),
@@ -555,7 +765,7 @@ export const PROJECTS: Project[] = [
       en: 'Unified MasHub Holding’s pharmaceutical and industrial exhibition portfolio under a cohesive royal-violet visual system.',
       ar: 'توحيد عرض أجنحة المعارض الطبية والصناعية لشركة MasHub ضمن هوية بصرية موحدة.',
     },
-    cover: piece('myrath-agency', '03', 'Parkville exhibition booth showcase', 'عرض جناح معرض Parkville'),
+    cover: piece('myrath-agency', 'cover-4x3', 'MasHub Holding 3D exhibition booths showcase', 'عرض أجنحة معارض شركة MasHub Holding'),
     pieces: [
       piece('myrath-agency', '01', 'Schneider Electric exhibition stand — "Future Ready"', 'جناح معرض Schneider Electric'),
       piece('myrath-agency', '02', 'MSD Oncology / Keytruda medical booth', 'جناح معرض MSD Oncology الطبي'),
@@ -597,7 +807,7 @@ export const PROJECTS: Project[] = [
       en: 'Elevated boutique footfall visibility for flagship scents XO Elixir and Scarlet Flame.',
       ar: 'تعزيز الظهور البصري لعطري XO Elixir وScarlet Flame في واجهات المتاجر.',
     },
-    cover: piece('eden-print', '01', 'XO Elixir wide poster (550×110 cm)', 'بوستر XO Elixir العرضي (550×110 سم)'),
+    cover: piece('eden-print', 'cover-4x3', 'Eden Fragrances large-format boutique print', 'عرض مطبوعات وواجهات متاجر إيدن'),
     pieces: [
       piece('eden-print', '01', 'XO Elixir large-format poster (550×110 cm)', 'بوستر XO Elixir الكبير (550×110 سم)'),
       piece('eden-print', '02', 'Scarlet Flame vertical mall banner (100×241 cm)', 'بانر Scarlet Flame الطولي (100×241 سم)'),
@@ -605,45 +815,7 @@ export const PROJECTS: Project[] = [
     ],
   },
 
-  // 14. iOud — Seasonal Print (2025)
-  {
-    slug: 'ioud-print',
-    category: 'print',
-    client: 'Intelligent Oud Co. (iOud)',
-    year: '2025',
-    title: {
-      en: 'Saudi Founding Day & Eid Al-Adha Campaign Posters',
-      ar: 'بوسترات يوم التأسيس السعودي وعيد الأضحى للعود الذكي',
-    },
-    summary: {
-      en: '90×140 cm in-store and mall seasonal campaign posters celebrating Saudi Founding Day ("Our Story") and Eid Al-Adha, paired with Hamsat Al Oud social artwork.',
-      ar: 'بوسترات حملات موسمية مقاس 90×140 سم لاحتفالات يوم التأسيس السعودي (يوم بدينا) وعيد الأضحى المبارك، مع تصميم همسة العود.',
-    },
-    role: {
-      en: 'Senior Graphic Designer',
-      ar: 'مصمم جرافيك أول',
-    },
-    deliverables: {
-      en: 'Two 90×140 cm Seasonal Posters, Social Key Visual',
-      ar: 'بوستران موسميان 90×140 سم، تصميم رئيسي للسوشيال ميديا',
-    },
-    markets: {
-      en: 'Saudi Arabia',
-      ar: 'المملكة العربية السعودية',
-    },
-    outcome: {
-      en: 'Unified cultural heritage cues with iOud’s contemporary retail visual language.',
-      ar: 'دمج الهوية الثقافية والتراثية مع أسلوب iOud التجاري المعاصر.',
-    },
-    cover: piece('ioud-print', '01', 'Saudi Founding Day 90×140 poster', 'بوستر يوم التأسيس السعودي 90×140'),
-    pieces: [
-      piece('ioud-print', '01', 'Saudi Founding Day poster — "Our Story"', 'بوستر يوم التأسيس — يوم بدينا'),
-      piece('ioud-print', '02', 'Eid Al-Adha Mubarak 90×140 poster', 'بوستر تهنئة عيد الأضحى المبارك'),
-      piece('ioud-print', '03', 'Hamsat Al Oud campaign post', 'تصميم حملة همسة العود'),
-    ],
-  },
-
-  // 15. Build Event — Profile & Exhibition (2025)
+  // 19. Build Event — Profile & Exhibition (2025)
   {
     slug: 'build-event',
     category: 'print',
@@ -673,7 +845,7 @@ export const PROJECTS: Project[] = [
       en: 'Consistent B2B corporate credibility across print proposals, trade show stands, and LinkedIn/Instagram feeds.',
       ar: 'تقديم صورة مؤسسية موثوقة عبر ملفات التعريف ومنصات المعارض وحسابات التواصل.',
     },
-    cover: piece('build-event', '02', 'Build Event exhibition roll-up banner', 'رول أب شركة بناء الحدث للمعارض'),
+    cover: piece('build-event', 'cover-4x3', 'Build Event roll-up & exhibition cases', 'عرض رول أب ومشاريع شركة بناء الحدث'),
     pieces: [
       piece('build-event', '01', 'Build Event Company Profile spread', 'صفحة من الملف التعريفي لبناء الحدث'),
       piece('build-event', '02', 'Exhibition roll-up banner (50×160 cm)', 'بانر رول أب للمعارض'),
@@ -713,7 +885,7 @@ export const PROJECTS: Project[] = [
       en: 'Maintained consistent luxury lighting and clear offer hierarchy across 12+ seasonal and regional activations.',
       ar: 'إبراز الفخامة البصرية ووضوح العروض الترويجية عبر أكثر من 12 حملة إقليمية وموسمية.',
     },
-    cover: piece('al-rawnaq-social', '07', 'Bahrain special offer — Nomas 11 BHD perfume', 'عرض البحرين الخاص — عطر نوماس'),
+    cover: piece('al-rawnaq-social', 'cover-4x3', 'AL RAWNAQ Bahrain & GCC social campaigns', 'عرض حملات السوشيال ميديا للرونق'),
     pieces: [
       piece('al-rawnaq-social', '07', 'Bahrain special offer — Nomas Perfume (11 BHD)', 'عرض البحرين الخاص — عطر نوماس'),
       piece('al-rawnaq-social', '08', 'Bahrain 50% off — Crystal Bakhoor campaign', 'حملة تخفيضات 50% بالبحرين — بخور كريستال'),
@@ -760,7 +932,7 @@ export const PROJECTS: Project[] = [
       en: 'Delivered a clean editorial feed grid pairing warm tactile photography with crisp Arabic & English product messaging.',
       ar: 'تقديم شبكة بصرية أنيقة تجمع بين التصوير الدافئ والرسائل التسويقية الواضحة بالعربية والإنجليزية.',
     },
-    cover: piece('gloly-social', '06', 'CREMORLAB Miracle Cream — deep hydration campaign', 'حملة كريم الترطيب العميق من CREMORLAB'),
+    cover: piece('gloly-social', 'cover-4x3', 'Gloly K-Beauty & Skincare launch grid', 'عرض حملات إطلاق قلولي للبشرة'),
     pieces: [
       piece('gloly-social', '06', 'CREMORLAB T.E.N. Miracle Cream launch post', 'كريم الترطيب العميق من CREMORLAB'),
       piece('gloly-social', '07', 'CREMORLAB Cotton Peeling Gel launch post', 'جل التقشير القطني من CREMORLAB'),
@@ -772,6 +944,92 @@ export const PROJECTS: Project[] = [
       piece('gloly-social', '03', 'Amande Turkish Rose Body Mist post', 'معطر الجسم بالورد التركي من Amande'),
       piece('gloly-social', '01', 'Beige BB Tone-Up Sun SPF50+ post', 'كريم الحماية من الشمس Beige BB'),
       piece('gloly-social', '02', 'Cica Seven Sun Cream SPF50+ post', 'واقي الشمس Cica Seven SPF50+'),
+    ],
+  },
+
+  // 22. Gloly — Luckin Smile & Lole's Campaigns (2026, NEW)
+  {
+    slug: 'luckin-loles-social',
+    category: 'social',
+    client: "Gloly — Luckin Smile & Lole's",
+    year: '2026',
+    title: {
+      en: "Luckin Smile Oral Care & Lole's Botanical Bath Launches",
+      ar: 'حملات سوشيال ميديا 2026 — العناية بالفم Luckin Smile وأملاح Lole’s',
+    },
+    summary: {
+      en: "April 2026 Arabic and English product launch visuals created for Gloly’s oral and spa body-care ranges — highlighting Luckin Smile charcoal strips and fruit-mint toothpastes alongside Lole’s eucalyptus, lavender, and oat bath salts.",
+      ar: 'حملات إطلاق أبريل 2026 ثنائية اللغة لعلامة قلولي — تغطي شرائط الفحم ومعاجين الأسنان بنكهات جوز الهند والمانجو والنعناع من Luckin Smile، وأملاح الاستحمام الطبيعية بالكافور واللافندر والشوفان من Lole’s.',
+    },
+    role: {
+      en: 'Senior Social & Campaign Designer',
+      ar: 'مصمم حملات سوشيال ميديا أول',
+    },
+    deliverables: {
+      en: "7 Product Key Visuals (4 Oral Care SKUs, 3 Botanical Bath Care SKUs)",
+      ar: '7 تصاميم منتجات (4 للعناية بالفم و3 للعناية بالاستحمام)',
+    },
+    markets: {
+      en: 'Saudi Arabia',
+      ar: 'المملكة العربية السعودية',
+    },
+    outcome: {
+      en: 'Built a fresh flavor-coded grid connecting crisp product cut-outs with ingredient cues and clear retail callouts.',
+      ar: 'تقديم سلسلة بصرية مشرقة تميز كل نكهة ومكون طبيعي بوضوح عبر شبكة متناسقة.',
+    },
+    cover: piece('luckin-loles-social', 'cover-4x3', "Luckin Smile & Lole's campaign showcase", "عرض حملات Luckin Smile وLole's"),
+    pieces: [
+      piece('luckin-loles-social', '01', 'Luckin Smile Charcoal Teeth Whitening Strips', 'شرائط تبييض الأسنان بالفحم من Luckin Smile'),
+      piece('luckin-loles-social', '02', 'Luckin Smile Coconut Toothpaste launch post', 'معجون الأسنان بجوز الهند من Luckin Smile'),
+      piece('luckin-loles-social', '03', 'Luckin Smile Mango Toothpaste launch post', 'معجون الأسنان بالمانجو من Luckin Smile'),
+      piece('luckin-loles-social', '04', 'Luckin Smile Mint Freshness Toothpaste post', 'معجون الأسنان بالنعناع المنعش من Luckin Smile'),
+      piece('luckin-loles-social', '05', "Lole's Magnesium Bath Flakes — Eucalyptus", 'رقائق المغنيسيوم باليوكالبتوس من Lole’s'),
+      piece('luckin-loles-social', '06', "Lole's Soothing Bath Salts — Lavender", 'أملاح الاستحمام المهدئة باللافندر من Lole’s'),
+      piece('luckin-loles-social', '07', "Lole's Nourishing Oat Care Bath launch", 'مستحضر الاستحمام المغذي بالشوفان من Lole’s'),
+    ],
+  },
+
+  // 23. Bebble Baby Care — Social Campaigns (2025, NEW)
+  {
+    slug: 'bebble-social',
+    category: 'social',
+    client: 'Bebble Baby Care',
+    year: '2025',
+    title: {
+      en: 'Baby Skincare & Tear-Free Bath Social Campaigns',
+      ar: 'حملات السوشيال ميديا لعلامة Bebble للعناية بالطفل',
+    },
+    summary: {
+      en: 'Warm, reassuring Arabic social campaign series crafted for European baby-care brand Bebble — featuring tear-free shampoo, soothing bath rituals, newborn skincare carousels, and clean ingredient education slides.',
+      ar: 'سلسلة حملات سوشيال ميديا دافئة لعلامة Bebble الأوروبية للعناية بالرضع والأطفال — تشمل منشورات الشامبو بدون دموع، روتين الاستحمام، وكاروسيل تعليمي حول العناية ببشرة الطفل.',
+    },
+    role: {
+      en: 'Social Media & Campaign Designer',
+      ar: 'مصمم حملات سوشيال ميديا',
+    },
+    deliverables: {
+      en: 'Launch Key Visuals, Instagram Feature Posts, 3-Slide Educational Carousel',
+      ar: 'منشورات الإطلاق الرئيسية، تصاميم إنستغرام، كاروسيل تعليمي ثلاثي الشرائح',
+    },
+    markets: {
+      en: 'Regional Family & Pharmacy Market',
+      ar: 'الأسواق العربية وقطاع الأمومة والصيدليات',
+    },
+    outcome: {
+      en: 'Established a cohesive pastel-blue mother-and-baby aesthetic balancing lifestyle warmth with product legibility.',
+      ar: 'بناء هوية سوشيال ميديا باستيل متناسقة توازن بين دفء الأمومة ووضوح المنتج والمزايا.',
+    },
+    cover: piece('bebble-social', 'cover-4x3', 'Bebble Baby Care social campaign showcase', 'عرض حملات السوشيال ميديا لعلامة Bebble'),
+    pieces: [
+      piece('bebble-social', '01', 'Bebble Tear-Free Baby Shampoo campaign visual', 'شامبو الأطفال بدون دموع من Bebble'),
+      piece('bebble-social', '02', 'Gentle Newborn Body Wash & Milk formula post', 'منشور غسول الجسم اللطيف للرضع'),
+      piece('bebble-social', '03', 'Everyday Baby Protection & Diaper Care visual', 'منشور العناية اليومية وحماية بشرة الطفل'),
+      piece('bebble-social', '04', 'Instagram Mother & Child Caring Moments post', 'منشور لحظات العناية مع طفلك'),
+      piece('bebble-social', '05', 'Natural Chamomile & Lavender calm routine post', 'روتين الهدوء بالبابونج واللافندر الطبيعي'),
+      piece('bebble-social', '06', 'Complete Bebble Newborn Essentials lineup', 'مجموعة الأساسيات المتكاملة للمواليد'),
+      piece('bebble-social', '07', 'Baby Care Guide Carousel — Slide 01', 'كاروسيل دليل العناية بالطفل — الشريحة 01'),
+      piece('bebble-social', '08', 'Baby Care Guide Carousel — Slide 02', 'كاروسيل دليل العناية بالطفل — الشريحة 02'),
+      piece('bebble-social', '09', 'Baby Care Guide Carousel — Slide 03', 'كاروسيل دليل العناية بالطفل — الشريحة 03'),
     ],
   },
 ];

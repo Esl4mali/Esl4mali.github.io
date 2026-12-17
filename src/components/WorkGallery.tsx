@@ -56,7 +56,7 @@ export function WorkGallery({ lang }: { lang: Lang }) {
         <div className="work-grid">
           {visible.map((project) => (
             <a key={project.slug} className="project-card" href={`#/project/${project.slug}`}>
-              <div className={`project-thumb${project.coverContain ? ' is-contain' : ''}`}>
+              <div className="project-thumb">
                 <img
                   src={project.cover.thumb}
                   width={project.cover.w}

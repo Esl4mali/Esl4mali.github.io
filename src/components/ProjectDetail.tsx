@@ -26,6 +26,9 @@ export function ProjectDetail({
   const idx = PROJECTS.findIndex((p) => p.slug === project.slug);
   const prev = idx > 0 ? PROJECTS[idx - 1] : null;
   const next = idx >= 0 && idx < PROJECTS.length - 1 ? PROJECTS[idx + 1] : null;
+  const portraitCount = project.pieces.filter((p) => p.w / p.h < 1.15).length;
+  const useThreeCol =
+    project.pieces.length >= 6 && portraitCount >= project.pieces.length * 0.65;
 
   return (
     <>
@@ -107,9 +110,9 @@ export function ProjectDetail({
           </div>
         )}
 
-        <div className="detail-gallery">
+        <div className={`detail-gallery${useThreeCol ? ' is-three-col' : ''}`}>
           {project.pieces.map((piece, i) => {
-            const isWide = piece.w / piece.h > 1.2 || (i === 0 && project.pieces.length % 2 === 1);
+            const isWide = piece.w / piece.h >= 1.28;
             return (
               <figure key={piece.src} className={`detail-piece${isWide ? ' is-wide' : ''}`}>
                 <button

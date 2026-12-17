@@ -617,7 +617,7 @@ html[lang='ar'] .client-strip {
 
 .featured-media {
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   background: var(--bg-thumb);
   overflow: hidden;
 }
@@ -626,18 +626,8 @@ html[lang='ar'] .client-strip {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center;
   transition: transform 0.55s var(--ease-out);
-}
-
-.featured-media.is-contain {
-  padding: 12px;
-  background: var(--bg-elevated);
-}
-
-.featured-media.is-contain img {
-  object-fit: contain;
-  border-radius: 8px;
 }
 
 .featured-card:hover .featured-media img {
@@ -793,7 +783,7 @@ html[lang='ar'] .card-meta-row {
 
 .project-thumb {
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   background: var(--bg-thumb);
   overflow: hidden;
 }
@@ -802,22 +792,12 @@ html[lang='ar'] .card-meta-row {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center;
   transition: transform 0.5s var(--ease-out);
 }
 
 .project-card:hover .project-thumb img {
   transform: scale(1.04);
-}
-
-.project-thumb.is-contain {
-  padding: 12px;
-  background: var(--bg-elevated);
-}
-
-.project-thumb.is-contain img {
-  object-fit: contain;
-  border-radius: 8px;
 }
 
 .card-cat-pill {
@@ -1277,8 +1257,19 @@ html[lang='ar'] .card-meta-row {
   gap: 16px;
 }
 
-@media (max-width: 720px) {
-  .detail-gallery {
+.detail-gallery.is-three-col {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 960px) {
+  .detail-gallery.is-three-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .detail-gallery,
+  .detail-gallery.is-three-col {
     grid-template-columns: 1fr;
   }
 }
