@@ -903,6 +903,34 @@
     "w": 1200,
     "h": 900
   },
+  "media/hoito-packaging/01-thumb.webp": {
+    "w": 900,
+    "h": 1125
+  },
+  "media/hoito-packaging/01.webp": {
+    "w": 1122,
+    "h": 1402
+  },
+  "media/hoito-packaging/02-thumb.webp": {
+    "w": 900,
+    "h": 1125
+  },
+  "media/hoito-packaging/02.webp": {
+    "w": 1122,
+    "h": 1402
+  },
+  "media/hoito-packaging/03-thumb.webp": {
+    "w": 900,
+    "h": 1125
+  },
+  "media/hoito-packaging/03.webp": {
+    "w": 1122,
+    "h": 1402
+  },
+  "media/hoito-packaging/cover-4x3.webp": {
+    "w": 1200,
+    "h": 900
+  },
   "media/ioud-brand/01-thumb.webp": {
     "w": 900,
     "h": 616
@@ -1172,30 +1200,6 @@
     "h": 1125
   },
   "media/oso-packaging/06.webp": {
-    "w": 1122,
-    "h": 1402
-  },
-  "media/oso-packaging/07-thumb.webp": {
-    "w": 900,
-    "h": 1125
-  },
-  "media/oso-packaging/07.webp": {
-    "w": 1122,
-    "h": 1402
-  },
-  "media/oso-packaging/08-thumb.webp": {
-    "w": 900,
-    "h": 1125
-  },
-  "media/oso-packaging/08.webp": {
-    "w": 1122,
-    "h": 1402
-  },
-  "media/oso-packaging/09-thumb.webp": {
-    "w": 900,
-    "h": 1125
-  },
-  "media/oso-packaging/09.webp": {
     "w": 1122,
     "h": 1402
   },

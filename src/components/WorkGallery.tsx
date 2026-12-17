@@ -16,8 +16,9 @@ export function WorkGallery({ lang, activeFilter, onChangeFilter }: WorkGalleryP
   const g = SITE_COPY.gallery;
 
   const filterKeys: FilterKey[] = ['all', 'identity', 'packaging', 'print', 'social'];
+  const nonFeatured = PROJECTS.filter((p) => !p.featured);
   const counts: Record<FilterKey, number> = {
-    all: PROJECTS.length,
+    all: nonFeatured.length,
     identity: PROJECTS.filter((p) => p.category === 'identity').length,
     packaging: PROJECTS.filter((p) => p.category === 'packaging').length,
     print: PROJECTS.filter((p) => p.category === 'print').length,
@@ -25,7 +26,7 @@ export function WorkGallery({ lang, activeFilter, onChangeFilter }: WorkGalleryP
   };
 
   const visible =
-    activeFilter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === activeFilter);
+    activeFilter === 'all' ? nonFeatured : PROJECTS.filter((p) => p.category === activeFilter);
 
   return (
     <section className="section" id="work">
@@ -102,11 +103,13 @@ export function WorkGallery({ lang, activeFilter, onChangeFilter }: WorkGalleryP
               data-reveal=""
               style={{ '--reveal-delay': '120ms' } as React.CSSProperties}
             >
-              <span className="eyebrow" style={{ marginBottom: '6px' }}>
-                {g.ctaCard.eyebrow[lang]}
-              </span>
-              <h3 className="cta-grid-title">{g.ctaCard.title[lang]}</h3>
-              <p className="cta-grid-desc">{g.ctaCard.desc[lang]}</p>
+              <div className="cta-grid-copy">
+                <span className="eyebrow" style={{ marginBottom: '6px' }}>
+                  {g.ctaCard.eyebrow[lang]}
+                </span>
+                <h3 className="cta-grid-title">{g.ctaCard.title[lang]}</h3>
+                <p className="cta-grid-desc">{g.ctaCard.desc[lang]}</p>
+              </div>
               <div className="cta-grid-actions">
                 <a
                   className="btn btn-accent btn-sm"

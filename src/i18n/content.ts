@@ -35,8 +35,8 @@ export const SITE_COPY = {
       ar: 'هويات بصرية وتغليف ومطبوعات مصممة ',
     },
     headlineAccent: {
-      en: 'Gulf & luxury markets.',
-      ar: 'للأسواق الخليجية والعلامات الفاخرة.',
+      en: 'Gulf\u00A0& luxury\u00A0markets.',
+      ar: 'للأسواق الخليجية والعلامات\u00A0الفاخرة.',
     },
     subtitle: {
       en: 'Over 10 years turning brand strategy into cohesive bilingual (Arabic & English) identities, shelf-ready packaging, and exhibition visuals — from first sketch to print-ready production files.',
@@ -55,8 +55,8 @@ export const SITE_COPY = {
     },
     metrics: [
       { value: '10+', label: { en: 'Years Experience', ar: 'سنوات خبرة' } },
-      { value: '23', label: { en: 'Curated Projects', ar: 'مشاريع مختارة' } },
-      { value: '14+', label: { en: 'GCC & Regional Brands', ar: 'علامات تجارية خليجية وإقليمية' } },
+      { value: '24', label: { en: 'Curated Projects', ar: 'مشروعاً مختاراً' } },
+      { value: '15+', label: { en: 'GCC & Regional Brands', ar: 'علامة تجارية خليجية وإقليمية' } },
       { value: 'AR / EN', label: { en: 'Bilingual Craft', ar: 'تصميم ثنائي اللغة' } },
     ],
     clientsLabel: { en: 'Selected Clients', ar: 'أبرز العملاء' },
@@ -68,11 +68,11 @@ export const SITE_COPY = {
       { label: 'Elora Skincare', slug: 'elora-skincare' },
       { label: 'Gloly', slug: 'gloly-social' },
       { label: 'B.Sence', slug: 'bsence-print' },
-      { label: 'OSO', slug: 'oso-packaging' },
+      { label: 'O’SO', slug: 'oso-packaging' },
+      { label: 'Hoito Kozmetik', slug: 'hoito-packaging' },
       { label: 'iOud', slug: 'ioud-brand' },
       { label: 'Bebble', slug: 'bebble-social' },
       { label: 'Hala Olive Oil', slug: 'hala-olive' },
-      { label: 'Le Sultana', slug: 'le-sultana' },
     ],
   },
   featured: {
@@ -88,11 +88,11 @@ export const SITE_COPY = {
     eyebrow: { en: 'Portfolio Archive · 2025–2026', ar: 'معرض الأعمال · 2025–2026' },
     title: { en: 'All curated projects', ar: 'جميع المشاريع المختارة' },
     desc: {
-      en: 'Filter by discipline to review packaging lines, brand guidelines, exhibition stands, and bilingual campaigns.',
-      ar: 'تصفح المشاريع حسب التخصص لاستعراض خطوط التغليف، أدلة الهوية، أجنحة المعارض، وحملات السوشيال ميديا.',
+      en: '21 additional projects below the 3 flagship studies above — pick any discipline to browse all 24.',
+      ar: '21 مشروعاً إضافياً بخلاف المشاريع الثلاثة البارزة أعلاه — اختر أي تخصص لاستعراض جميع الـ 24 مشروعاً.',
     },
     filters: {
-      all: { en: 'All Work', ar: 'الكل' },
+      all: { en: 'More Work', ar: 'باقي الأعمال' },
       identity: { en: 'Brand Identity', ar: 'الهوية البصرية' },
       packaging: { en: 'Packaging', ar: 'التغليف' },
       print: { en: 'Print & Exhibition', ar: 'الطباعة والمعارض' },
@@ -188,8 +188,8 @@ export const SITE_COPY = {
         period: '2025 – 2026',
         role: { en: 'Senior Brand & Packaging Designer (GCC & Regional Clients)', ar: 'مصمم هوية وتغليف أول (عملاء الخليج والمنطقة)' },
         org: {
-          en: 'AL RAWNAQ, Qyam Consultations, Eden Fragrances, Elora, Gloly, Thannah, B.Sence, OSO & Sard Studio',
-          ar: 'الرونق للعطور، أُطر القيم للاستشارات، إيدن، إيلورا، قلولي، ثنة، بي سينس، أوسو، وسرد ستوديو',
+          en: 'AL RAWNAQ, Qyam Consultations, Eden Fragrances, Elora, Gloly, Thannah, B.Sence, O’SO, Hoito Kozmetik & Sard Studio',
+          ar: 'الرونق للعطور، أُطر القيم للاستشارات، إيدن، إيلورا، قلولي، ثنة، بي سينس، أوسو، Hoito، وسرد ستوديو',
         },
       },
       {
@@ -259,6 +259,18 @@ export const SITE_COPY = {
     deliverables: { en: 'Deliverables', ar: 'المخرجات' },
     markets: { en: 'Markets', ar: 'الأسواق' },
     outcome: { en: 'Impact & Outcome', ar: 'النتيجة والأثر' },
+    videoEyebrow: {
+      en: 'Real-World Production',
+      ar: 'من الإنتاج الفعلي',
+    },
+    videoTitle: {
+      en: 'Packaging in physical production',
+      ar: 'العبوة الفعلية على أرض الواقع',
+    },
+    videoTags: {
+      en: ['9:16 Vertical Reel', '450g Retail Pouch', 'Print Production'],
+      ar: ['فيديو طولي 9:16', 'عبوة 450 جم', 'إنتاج طباعي فعلي'],
+    },
     videoCaption: {
       en: 'Real-world brand packaging in action — Thannah Saudi Coffee 450g pouch',
       ar: 'التصميم على أرض الواقع — عبوة قهوة ثنة السعودية 450 جم',

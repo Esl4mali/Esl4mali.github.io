@@ -441,47 +441,82 @@ export const PROJECTS: Project[] = [
     ],
   },
 
-  // 7. OSO & Hoito — Packaging (2025)
+  // 7. O’SO — Packaging (2025)
   {
     slug: 'oso-packaging',
     category: 'packaging',
-    client: 'OSO & Hoito',
+    client: 'O’SO (أوسو)',
     year: '2025',
     title: {
-      en: '9-SKU Home Care, Kids, Auto & Scalp Care Packaging Line',
-      ar: 'خط تغليف متكامل من 9 منتجات للعناية المنزلية والشعر',
+      en: '6-SKU Home Care, Kids, Car & Sleep Packaging Line',
+      ar: 'خط تغليف من 6 منتجات للعناية المنزلية والأطفال والسيارات',
     },
     summary: {
-      en: 'Bilingual retail packaging range spanning OSO 2.5kg detergent tubs, 50ml kids & car-care sprays, sleep mist, and the clinical Hoito SuperFood scalp and hair-loss carton & label system.',
-      ar: 'منظومة تغليف ثنائية اللغة تشمل عبوات مسحوق أوسو 2.5 كجم، بخاخات الأطفال والسيارات 50 مل، بخاخ الاسترخاء، وخط Hoito للعناية بفروة الرأس والشعر.',
+      en: 'Saudi-made bilingual retail packaging range for O’SO — covering 2.5kg lavender washing powder tubs, 50ml Kids Galaxy fresheners (Passion, Adventure, Radiance), CarCare Confident spray, and Peaceful Night relaxation mist.',
+      ar: 'منظومة تغليف ثنائية اللغة لعلامة أوسو (صناعة سعودية) — تشمل عبوة مسحوق الغسيل باللافندر 2.5 كجم، معطرات الأطفال 50 مل، معطر السيارات CarCare، وبخاخ الاسترخاء الليلي.',
     },
     role: {
       en: 'Packaging Designer (Arabic & English)',
       ar: 'مصمم تغليف (عربي وإنجليزي)',
     },
     deliverables: {
-      en: 'Tub Artwork, 50ml Spray Labels, Folding Cartons, Ingredient & Regulatory Layouts',
-      ar: 'تصاميم الجرادل، ملصقات البخاخات، العلب الكرتونية، وتنسيق المكونات',
+      en: '2.5kg Tub Artwork, 50ml Spray & Freshener Labels, Bilingual Regulatory Layouts',
+      ar: 'تصميم عبوة المسحوق 2.5 كجم، ملصقات البخاخات والمعطرات 50 مل، تنسيق البيانات',
     },
     markets: {
-      en: 'Regional Retail & Pharmacy',
-      ar: 'أسواق التجزئة والصيدليات',
+      en: 'Saudi Arabia & GCC Retail',
+      ar: 'المملكة العربية السعودية وأسواق الخليج',
     },
     outcome: {
-      en: 'Harmonized nine varied container formats into clear color-coded sub-lines ready for mass manufacturing.',
-      ar: 'توحيد تسعة أحجام وعبوات مختلفة ضمن تصنيف لوني واضح جاهز للتصنيع التجاري.',
+      en: 'Harmonized six color-coded home, kids, and auto SKUs under one unmistakable Saudi Made brand family.',
+      ar: 'توحيد ستة منتجات منزلية وللأطفال والسيارات بتصنيف لوني واضح جاهز للتصنيع.',
     },
-    cover: piece('oso-packaging', 'cover-4x3', 'OSO & Hoito 9-SKU packaging showcase', 'عرض خط تغليف أوسو وهويتو'),
+    cover: piece('oso-packaging', 'cover-4x3', 'O’SO 6-SKU home & auto packaging showcase', 'عرض خط تغليف أوسو للمنتجات المنزلية والعناية'),
     pieces: [
-      piece('oso-packaging', '01', 'OSO 2.5kg washing powder tub', 'عبوة مسحوق غسيل أوسو 2.5 كجم'),
-      piece('oso-packaging', '02', 'OSO Kids Passion 50ml mist', 'بخاخ الأطفال Kids Passion 50 مل'),
-      piece('oso-packaging', '08', 'OSO Kids Adventure 50ml mist', 'بخاخ الأطفال Kids Adventure 50 مل'),
-      piece('oso-packaging', '09', 'OSO Kids Radiance 50ml mist', 'بخاخ الأطفال Kids Radiance 50 مل'),
-      piece('oso-packaging', '03', 'OSO CarCare Confident 50ml spray', 'معطر السيارات CarCare 50 مل'),
-      piece('oso-packaging', '04', 'OSO Relaxation & Sleeping spray', 'بخاخ الاسترخاء والنوم 50 مل'),
-      piece('oso-packaging', '05', 'Hoito SuperFood Scalp & Hair Toner box', 'علبة تونر Hoito للعناية بفروة الرأس'),
-      piece('oso-packaging', '06', 'Hoito Anti-Hair Loss Oil 50ml bottle label', 'ملصق زيت Hoito المقاوم لتساقط الشعر'),
-      piece('oso-packaging', '07', 'Hoito Oil-Based Face Cleanser carton', 'علبة الغسول الزيتي للوجه من Hoito'),
+      piece('oso-packaging', '01', 'O’SO 2.5kg lavender washing powder tub', 'عبوة مسحوق غسيل أوسو باللافندر 2.5 كجم'),
+      piece('oso-packaging', '02', 'O’SO Kids Passion 50ml mist', 'معطر الأطفال Kids Passion 50 مل'),
+      piece('oso-packaging', '03', 'O’SO CarCare Confident 50ml spray', 'معطر السيارات CarCare 50 مل'),
+      piece('oso-packaging', '04', 'O’SO Peaceful Night relaxation mist', 'بخاخ الاسترخاء والنوم 50 مل'),
+      piece('oso-packaging', '05', 'O’SO Kids Adventure 50ml mist', 'معطر الأطفال Kids Adventure 50 مل'),
+      piece('oso-packaging', '06', 'O’SO Kids Radiance 50ml mist', 'معطر الأطفال Kids Radiance 50 مل'),
+    ],
+  },
+
+  // 8. Hoito Kozmetik — Packaging (2025, Split from OSO)
+  {
+    slug: 'hoito-packaging',
+    category: 'packaging',
+    client: 'Hoito Kozmetik',
+    year: '2025',
+    title: {
+      en: 'SuperFood Scalp Care & Vitamin C Cleanser Packaging',
+      ar: 'تغليف مستحضرات Hoito SuperFood للعناية بفروة الرأس والوجه',
+    },
+    summary: {
+      en: 'Clean clinical packaging system crafted for Istanbul-based brand Hoito Kozmetik — uniting PETA-approved cruelty-free typography, botanical sage color coding, QR verification, and multilingual compliance across folding cartons and amber dropper labels.',
+      ar: 'منظومة تغليف تجميلي نظيف لعلامة Hoito Kozmetik (إسطنبول) — تجمع بين الخطوط الطبية الواضحة، الهوية اللونية النباتية، شارة PETA المعتمدة، وبيانات المكونات عبر العلب الكرتونية وعبوات القطارة العنبرية.',
+    },
+    role: {
+      en: 'Packaging Designer',
+      ar: 'مصمم تغليف',
+    },
+    deliverables: {
+      en: 'Folding Cartons (200ml), Amber Dropper Bottle Label (50ml), Compliance & QR Layout',
+      ar: 'علب كرتونية (200 مل)، ملصق زجاجة القطارة (50 مل)، تنسيق البيانات ورمز QR',
+    },
+    markets: {
+      en: 'Turkey (Istanbul) & Regional Pharmacy Retail',
+      ar: 'تركيا (إسطنبول) وأسواق التجزئة والصيدليات',
+    },
+    outcome: {
+      en: 'Delivered a crisp apothecary shelf identity balancing botanical warmth with clinical ingredient clarity.',
+      ar: 'تقديم هوية صيدلانية نباتية متوازنة تجمع بين النقاء الطبيعي ووضوح المكونات الفعالة.',
+    },
+    cover: piece('hoito-packaging', 'cover-4x3', 'Hoito Kozmetik SuperFood packaging showcase', 'عرض تغليف مستحضرات Hoito Kozmetik'),
+    pieces: [
+      piece('hoito-packaging', '01', 'Hoito SuperFood Scalp & Hair Care Toner 200ml carton', 'علبة تونر Hoito SuperFood للعناية بفروة الرأس 200 مل'),
+      piece('hoito-packaging', '02', 'Hoito Scalp Restore & Anti-Hair Loss Oil 50ml bottle', 'زجاجة زيت Hoito المقاوم لتساقط الشعر 50 مل'),
+      piece('hoito-packaging', '03', 'Hoito Oil-Based Face Cleanser (Vitamin C & 4C Cica) 200ml carton', 'علبة الغسول الزيتي للوجه بفيتامين C وCica من Hoito'),
     ],
   },
 

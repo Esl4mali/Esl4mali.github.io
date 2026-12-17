@@ -95,19 +95,32 @@ export function ProjectDetail({
         </div>
 
         {project.video && (
-          <div className="detail-video-box">
-            <video
-              controls
-              playsInline
-              muted
-              preload="metadata"
-              poster={project.video.poster}
-              width={project.video.w}
-              height={project.video.h}
-            >
-              <source src={project.video.src} type="video/mp4" />
-            </video>
-            <p className="detail-video-cap">{d.videoCaption[lang]}</p>
+          <div className="detail-video-box" data-reveal="">
+            <div className="detail-video-frame">
+              <video
+                controls
+                playsInline
+                muted
+                preload="metadata"
+                poster={project.video.poster}
+                width={project.video.w}
+                height={project.video.h}
+              >
+                <source src={project.video.src} type="video/mp4" />
+              </video>
+            </div>
+            <div className="detail-video-info">
+              <p className="eyebrow">{d.videoEyebrow[lang]}</p>
+              <h2>{d.videoTitle[lang]}</h2>
+              <p className="detail-video-cap">{d.videoCaption[lang]}</p>
+              <div className="detail-video-tags">
+                {d.videoTags[lang].map((tag) => (
+                  <span className="client-pill" key={tag}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         )}
 
