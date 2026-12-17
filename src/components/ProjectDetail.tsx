@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { PROJECTS, type Project } from '../data/projects';
 import { SITE_COPY, type Lang } from '../i18n/content';
+import { buildWhatsappUrl } from '../utils/whatsapp';
 import { Icon } from './Icons';
 import { Lightbox } from './Lightbox';
 
@@ -113,8 +114,18 @@ export function ProjectDetail({
         <div className={`detail-gallery${useThreeCol ? ' is-three-col' : ''}`}>
           {project.pieces.map((piece, i) => {
             const isWide = piece.w / piece.h >= 1.28;
+            const sizes = isWide
+              ? '(max-width: 720px) 94vw, 1140px'
+              : useThreeCol
+                ? '(max-width: 600px) 94vw, (max-width: 960px) 46vw, 370px'
+                : '(max-width: 600px) 94vw, 560px';
             return (
-              <figure key={piece.src} className={`detail-piece${isWide ? ' is-wide' : ''}`}>
+              <figure
+                key={piece.src}
+                className={`detail-piece${isWide ? ' is-wide' : ''}`}
+                data-reveal=""
+                style={{ '--reveal-delay': `${(i % 3) * 55}ms` } as React.CSSProperties}
+              >
                 <button
                   type="button"
                   className="detail-piece-btn"
@@ -123,10 +134,12 @@ export function ProjectDetail({
                 >
                   <img
                     src={piece.src}
+                    srcSet={`${piece.thumb} 760w, ${piece.src} 1600w`}
+                    sizes={sizes}
                     width={piece.w}
                     height={piece.h}
                     alt={piece.caption[lang]}
-                    loading="eager"
+                    loading={i < 2 ? 'eager' : 'lazy'}
                     decoding="async"
                   />
                 </button>
@@ -136,7 +149,7 @@ export function ProjectDetail({
           })}
         </div>
 
-        <div className="panel-card" style={{ marginTop: '36px', textAlign: 'center' }}>
+        <div className="panel-card" data-reveal="" style={{ marginTop: '36px', textAlign: 'center' }}>
           <h3 style={{ margin: '0 0 8px', fontSize: '20px' }}>{d.ctaTitle[lang]}</h3>
           <p style={{ margin: '0 0 18px', color: 'var(--ink-2)', fontSize: '15px' }}>
             {d.ctaSub[lang]}
@@ -144,7 +157,7 @@ export function ProjectDetail({
           <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '10px' }}>
             <a
               className="btn btn-accent"
-              href="https://wa.me/96876677909"
+              href={buildWhatsappUrl(lang, `${project.client} — ${project.title[lang]}`)}
               target="_blank"
               rel="noopener noreferrer"
             >

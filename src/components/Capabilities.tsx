@@ -1,3 +1,4 @@
+import React from 'react';
 import { SITE_COPY, type Lang } from '../i18n/content';
 
 export function Capabilities({ lang }: { lang: Lang }) {
@@ -15,8 +16,13 @@ export function Capabilities({ lang }: { lang: Lang }) {
         </div>
 
         <div className="cap-grid">
-          {c.items.map((item) => (
-            <article className="cap-card" key={item.num}>
+          {c.items.map((item, idx) => (
+            <article
+              className="cap-card"
+              key={item.num}
+              data-reveal=""
+              style={{ '--reveal-delay': `${idx * 70}ms` } as React.CSSProperties}
+            >
               <span className="cap-num">{item.num}</span>
               <h3>{item.title[lang]}</h3>
               <p>{item.desc[lang]}</p>

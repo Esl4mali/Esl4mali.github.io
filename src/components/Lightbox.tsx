@@ -22,7 +22,17 @@ export function Lightbox({
 }: LightboxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [zoomed, setZoomed] = useState(false);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
   const touchStartX = useRef<number | null>(null);
+  const dragRef = useRef<{
+    x: number;
+    y: number;
+    origX: number;
+    origY: number;
+    moved: boolean;
+  } | null>(null);
+  const suppressClickRef = useRef(false);
+
   const l = SITE_COPY.lightbox;
   const current = pieces[index];
 
@@ -37,7 +47,15 @@ export function Lightbox({
 
   useEffect(() => {
     setZoomed(false);
+    setOffset({ x: 0, y: 0 });
   }, [index]);
+
+  const toggleZoom = () => {
+    setZoomed((z) => {
+      if (z) setOffset({ x: 0, y: 0 });
+      return !z;
+    });
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -82,7 +100,7 @@ export function Lightbox({
             <button
               type="button"
               className="lb-btn"
-              onClick={() => setZoomed((z) => !z)}
+              onClick={toggleZoom}
               aria-label={zoomed ? l.zoomReset[lang] : l.zoomIn[lang]}
             >
               <Icon name="zoomIn" size={16} />
@@ -103,10 +121,11 @@ export function Lightbox({
         <div
           className="lb-stage"
           onTouchStart={(e) => {
+            if (zoomed) return;
             touchStartX.current = e.touches[0]?.clientX ?? null;
           }}
           onTouchEnd={(e) => {
-            if (touchStartX.current === null) return;
+            if (zoomed || touchStartX.current === null) return;
             const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
             touchStartX.current = null;
             if (Math.abs(dx) < 40) return;
@@ -118,12 +137,46 @@ export function Lightbox({
           <img
             src={current.src}
             alt={current.caption[lang]}
-            onDoubleClick={() => setZoomed((z) => !z)}
+            draggable={false}
             style={{
-              transform: zoomed ? 'scale(1.8)' : 'scale(1)',
-              cursor: zoomed ? 'zoom-out' : 'zoom-in',
+              transform: `translate3d(${zoomed ? offset.x : 0}px, ${zoomed ? offset.y : 0}px, 0) scale(${zoomed ? 1.8 : 1})`,
+              cursor: zoomed ? 'grab' : 'zoom-in',
+              touchAction: zoomed ? 'none' : 'pan-y',
+              transition: dragRef.current ? 'none' : 'transform 0.25s var(--ease-out)',
             }}
-            onClick={() => setZoomed((z) => !z)}
+            onPointerDown={(e) => {
+              if (!zoomed) return;
+              e.currentTarget.setPointerCapture(e.pointerId);
+              dragRef.current = {
+                x: e.clientX,
+                y: e.clientY,
+                origX: offset.x,
+                origY: offset.y,
+                moved: false,
+              };
+            }}
+            onPointerMove={(e) => {
+              const d = dragRef.current;
+              if (!zoomed || !d) return;
+              const dx = e.clientX - d.x;
+              const dy = e.clientY - d.y;
+              if (Math.hypot(dx, dy) >= 6) d.moved = true;
+              const clamp = (v: number) => Math.max(-320, Math.min(320, v));
+              setOffset({ x: clamp(d.origX + dx), y: clamp(d.origY + dy) });
+            }}
+            onPointerUp={() => {
+              if (dragRef.current?.moved) {
+                suppressClickRef.current = true;
+              }
+              dragRef.current = null;
+            }}
+            onClick={() => {
+              if (suppressClickRef.current) {
+                suppressClickRef.current = false;
+                return;
+              }
+              toggleZoom();
+            }}
           />
 
           <button
@@ -133,7 +186,7 @@ export function Lightbox({
             onClick={() => onChange(index - 1)}
             aria-label={l.prev[lang]}
           >
-            <Icon name="arrowLeft" size={20} />
+            <Icon name={lang === 'ar' ? 'arrowRight' : 'arrowLeft'} size={20} />
           </button>
 
           <button
@@ -143,7 +196,7 @@ export function Lightbox({
             onClick={() => onChange(index + 1)}
             aria-label={l.next[lang]}
           >
-            <Icon name="arrowRight" size={20} />
+            <Icon name={lang === 'ar' ? 'arrowLeft' : 'arrowRight'} size={20} />
           </button>
         </div>
       </div>

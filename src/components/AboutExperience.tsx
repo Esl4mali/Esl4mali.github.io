@@ -1,3 +1,4 @@
+import React from 'react';
 import { SITE_COPY, type Lang } from '../i18n/content';
 import { Icon } from './Icons';
 
@@ -15,7 +16,7 @@ export function AboutExperience({ lang }: { lang: Lang }) {
         </div>
 
         <div className="about-grid">
-          <div className="panel-card">
+          <div className="panel-card" data-reveal="">
             <p style={{ margin: 0, color: 'var(--ink-2)', lineHeight: 1.7 }}>{a.bio[lang]}</p>
 
             <ul className="facts-list">
@@ -39,7 +40,7 @@ export function AboutExperience({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          <div className="panel-card">
+          <div className="panel-card" data-reveal="" style={{ '--reveal-delay': '80ms' } as React.CSSProperties}>
             <h3 style={{ margin: '0 0 18px', fontSize: '18px', fontWeight: 700 }}>
               {a.timelineTitle[lang]}
             </h3>
@@ -60,15 +61,17 @@ export function AboutExperience({ lang }: { lang: Lang }) {
             {a.behanceTitle[lang]}
           </h3>
           <div className="behance-grid">
-            {a.behanceVolumes.map((vol) => (
+            {a.behanceVolumes.map((vol, idx) => (
               <a
                 key={vol.url}
                 className="behance-card"
                 href={vol.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-reveal=""
+                style={{ '--reveal-delay': `${idx * 70}ms` } as React.CSSProperties}
               >
-                <img src={vol.img} width={112} height={86} alt={vol.title} loading="eager" />
+                <img src={vol.img} width={112} height={86} alt={vol.title} loading="lazy" decoding="async" />
                 <div style={{ minWidth: 0, flex: 1 }}>
                   <strong>{vol.title}</strong>
                   <span>{vol.subtitle[lang]}</span>

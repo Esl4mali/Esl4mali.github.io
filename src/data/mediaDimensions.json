@@ -1275,14 +1275,6 @@
     "w": 1600,
     "h": 900
   },
-  "media/qyam-identity/08-thumb.webp": {
-    "w": 542,
-    "h": 760
-  },
-  "media/qyam-identity/08.webp": {
-    "w": 1106,
-    "h": 1551
-  },
   "media/qyam-identity/cover-4x3.webp": {
     "w": 1200,
     "h": 900
@@ -1351,14 +1343,6 @@
     "w": 1086,
     "h": 1448
   },
-  "media/thannah-packaging/09-thumb.webp": {
-    "w": 650,
-    "h": 500
-  },
-  "media/thannah-packaging/09.webp": {
-    "w": 650,
-    "h": 500
-  },
   "media/thannah-packaging/10-thumb.webp": {
     "w": 900,
     "h": 900
@@ -1418,10 +1402,6 @@
   "media/thannah-packaging/cover-4x3.webp": {
     "w": 1200,
     "h": 900
-  },
-  "media/thannah-packaging/thannah-reel-poster-thumb.webp": {
-    "w": 428,
-    "h": 760
   },
   "media/thannah-packaging/thannah-reel-poster.webp": {
     "w": 720,

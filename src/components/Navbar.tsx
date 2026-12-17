@@ -4,12 +4,22 @@ import { Icon } from './Icons';
 interface NavbarProps {
   lang: Lang;
   theme: 'light' | 'dark';
+  isScrolled: boolean;
+  activeSection: string | null;
   onToggleLang: () => void;
   onToggleTheme: () => void;
   onJumpSection: (id: string) => void;
 }
 
-export function Navbar({ lang, theme, onToggleLang, onToggleTheme, onJumpSection }: NavbarProps) {
+export function Navbar({
+  lang,
+  theme,
+  isScrolled,
+  activeSection,
+  onToggleLang,
+  onToggleTheme,
+  onJumpSection,
+}: NavbarProps) {
   const c = SITE_COPY;
   const links = [
     { id: 'work', label: c.nav.work[lang] },
@@ -19,7 +29,7 @@ export function Navbar({ lang, theme, onToggleLang, onToggleTheme, onJumpSection
   ];
 
   return (
-    <header className="nav-wrap">
+    <header className={`nav-wrap${isScrolled ? ' is-scrolled' : ''}`}>
       <div className="container nav-inner">
         <a
           className="nav-brand"
@@ -37,18 +47,23 @@ export function Navbar({ lang, theme, onToggleLang, onToggleTheme, onJumpSection
         </a>
 
         <nav className="nav-links" aria-label={lang === 'ar' ? 'الأقسام' : 'Primary navigation'}>
-          {links.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                onJumpSection(item.id);
-              }}
-            >
-              {item.label}
-            </a>
-          ))}
+          {links.map((item) => {
+            const active = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={active ? 'is-active' : undefined}
+                aria-current={active ? 'location' : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onJumpSection(item.id);
+                }}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="nav-actions">

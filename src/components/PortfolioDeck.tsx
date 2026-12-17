@@ -7,14 +7,15 @@ export function PortfolioDeck({ lang }: { lang: Lang }) {
   return (
     <section className="section" id="portfolio-deck">
       <div className="container">
-        <div className="deck-card">
+        <div className="deck-card" data-reveal="">
           <div className="deck-preview">
             <img
               src="./media/profile/portfolio-cover.webp"
               width={1000}
               height={514}
               alt={d.title[lang]}
-              loading="eager"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 

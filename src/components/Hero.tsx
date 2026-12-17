@@ -1,4 +1,6 @@
+import React from 'react';
 import { SITE_COPY, type Lang } from '../i18n/content';
+import { buildWhatsappUrl } from '../utils/whatsapp';
 import { Icon } from './Icons';
 
 interface HeroProps {
@@ -15,20 +17,24 @@ export function Hero({ lang, onJumpWork }: HeroProps) {
         <div className="hero-card">
           <div className="hero-grid">
             <div>
-              <div className="avail-pill">
+              <div className="avail-pill hero-anim" style={{ '--d': '0ms' } as React.CSSProperties}>
                 <span className="avail-dot" aria-hidden="true" />
                 <span>{h.availability[lang]}</span>
               </div>
 
-              <h1 className="hero-title">
+              <h1 className="hero-title hero-anim" style={{ '--d': '70ms' } as React.CSSProperties}>
                 {h.headlineBefore[lang]}
                 <em>{h.headlineAccent[lang]}</em>
               </h1>
 
-              <p className="hero-subtitle">{h.subtitle[lang]}</p>
-              <p className="hero-meta-line">{h.residency[lang]}</p>
+              <p className="hero-subtitle hero-anim" style={{ '--d': '130ms' } as React.CSSProperties}>
+                {h.subtitle[lang]}
+              </p>
+              <p className="hero-meta-line hero-anim" style={{ '--d': '170ms' } as React.CSSProperties}>
+                {h.residency[lang]}
+              </p>
 
-              <div className="hero-ctas">
+              <div className="hero-ctas hero-anim" style={{ '--d': '220ms' } as React.CSSProperties}>
                 <a
                   className="btn btn-primary"
                   href="#work"
@@ -52,7 +58,7 @@ export function Hero({ lang, onJumpWork }: HeroProps) {
 
                 <a
                   className="btn btn-accent"
-                  href="https://wa.me/96876677909"
+                  href={buildWhatsappUrl(lang)}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -62,7 +68,7 @@ export function Hero({ lang, onJumpWork }: HeroProps) {
               </div>
             </div>
 
-            <div className="hero-portrait-wrap">
+            <div className="hero-portrait-wrap hero-anim" style={{ '--d': '140ms' } as React.CSSProperties}>
               <div className="hero-portrait-frame">
                 <img
                   src="./media/profile/portrait.webp"
@@ -70,6 +76,7 @@ export function Hero({ lang, onJumpWork }: HeroProps) {
                   height={320}
                   alt={SITE_COPY.brandName[lang]}
                   loading="eager"
+                  fetchPriority="high"
                 />
               </div>
               <div className="hero-portrait-caption">
@@ -91,9 +98,9 @@ export function Hero({ lang, onJumpWork }: HeroProps) {
           <div className="client-strip">
             <span>{h.clientsLabel[lang]}</span>
             {h.clients.map((client) => (
-              <span className="client-pill" key={client}>
-                {client}
-              </span>
+              <a className="client-pill is-link" href={`#/project/${client.slug}`} key={client.slug}>
+                {client.label}
+              </a>
             ))}
           </div>
         </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SITE_COPY, type Lang } from '../i18n/content';
+import { buildWhatsappUrl } from '../utils/whatsapp';
 import { Icon } from './Icons';
 
 export function ContactSection({ lang }: { lang: Lang }) {
@@ -19,7 +20,7 @@ export function ContactSection({ lang }: { lang: Lang }) {
   return (
     <section className="section" id="contact">
       <div className="container">
-        <div className="contact-card">
+        <div className="contact-card" data-reveal="">
           <div>
             <p className="eyebrow">{c.eyebrow[lang]}</p>
             <h2 className="section-title">{c.title[lang]}</h2>
@@ -28,7 +29,7 @@ export function ContactSection({ lang }: { lang: Lang }) {
             <div className="hero-ctas">
               <a
                 className="btn btn-accent"
-                href="https://wa.me/96876677909"
+                href={buildWhatsappUrl(lang)}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -49,24 +50,31 @@ export function ContactSection({ lang }: { lang: Lang }) {
           </div>
 
           <div className="contact-rows">
-            {c.channels.map((ch) => (
-              <a
-                key={ch.label.en}
-                className="contact-row"
-                href={ch.href}
-                target={ch.href.startsWith('http') ? '_blank' : undefined}
-                rel={ch.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              >
-                <div className="contact-row-left">
-                  <Icon name={ch.icon} size={18} />
-                  <div>
-                    <span className="contact-row-label">{ch.label[lang]}</span>
-                    <span className="contact-row-val">{ch.value}</span>
+            {c.channels.map((ch) => {
+              const href = ch.icon === 'whatsapp' ? buildWhatsappUrl(lang) : ch.href;
+              const isHttp = href.startsWith('http');
+              return (
+                <a
+                  key={ch.label.en}
+                  className="contact-row"
+                  href={href}
+                  target={isHttp ? '_blank' : undefined}
+                  rel={isHttp ? 'noopener noreferrer' : undefined}
+                >
+                  <div className="contact-row-left">
+                    <Icon name={ch.icon} size={18} />
+                    <div>
+                      <span className="contact-row-label">{ch.label[lang]}</span>
+                      <span className="contact-row-val">{ch.value}</span>
+                    </div>
                   </div>
-                </div>
-                <Icon name="external" size={15} />
-              </a>
-            ))}
+                  <Icon
+                    name={isHttp ? 'external' : lang === 'ar' ? 'arrowLeft' : 'arrowRight'}
+                    size={15}
+                  />
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>

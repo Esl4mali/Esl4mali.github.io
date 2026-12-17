@@ -1,3 +1,4 @@
+import React from 'react';
 import { SITE_COPY, type Lang } from '../i18n/content';
 import { PROJECTS } from '../data/projects';
 import { Icon } from './Icons';
@@ -18,8 +19,14 @@ export function FeaturedShowcase({ lang }: { lang: Lang }) {
         </div>
 
         <div className="featured-grid">
-          {featured.map((project) => (
-            <a key={project.slug} className="featured-card" href={`#/project/${project.slug}`}>
+          {featured.map((project, idx) => (
+            <a
+              key={project.slug}
+              className="featured-card"
+              href={`#/project/${project.slug}`}
+              data-reveal=""
+              style={{ '--reveal-delay': `${idx * 80}ms` } as React.CSSProperties}
+            >
               <div className="featured-media">
                 <img
                   src={project.cover.thumb}

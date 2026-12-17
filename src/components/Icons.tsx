@@ -18,7 +18,8 @@ export type IconName =
   | 'download'
   | 'external'
   | 'close'
-  | 'zoomIn';
+  | 'zoomIn'
+  | 'arrowUp';
 
 export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   const props: React.SVGProps<SVGSVGElement> = {
@@ -150,6 +151,12 @@ export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
         <svg {...props}>
           <circle cx="11" cy="11" r="7" />
           <path d="M20 20l-4-4M11 8v6M8 11h6" />
+        </svg>
+      );
+    case 'arrowUp':
+      return (
+        <svg {...props}>
+          <path d="M12 19V5M6 11l6-6 6 6" />
         </svg>
       );
   }

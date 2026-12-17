@@ -1,12 +1,18 @@
-import { useState } from 'react';
+import React from 'react';
 import { SITE_COPY, type Lang } from '../i18n/content';
 import { PROJECTS, type ProjectCategory } from '../data/projects';
+import { buildWhatsappUrl } from '../utils/whatsapp';
 import { Icon } from './Icons';
 
-type FilterKey = 'all' | ProjectCategory;
+export type FilterKey = 'all' | ProjectCategory;
 
-export function WorkGallery({ lang }: { lang: Lang }) {
-  const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
+interface WorkGalleryProps {
+  lang: Lang;
+  activeFilter: FilterKey;
+  onChangeFilter: (next: FilterKey) => void;
+}
+
+export function WorkGallery({ lang, activeFilter, onChangeFilter }: WorkGalleryProps) {
   const g = SITE_COPY.gallery;
 
   const filterKeys: FilterKey[] = ['all', 'identity', 'packaging', 'print', 'social'];
@@ -44,7 +50,7 @@ export function WorkGallery({ lang }: { lang: Lang }) {
                 role="tab"
                 aria-selected={activeFilter === key}
                 className={`filter-tab${activeFilter === key ? ' is-active' : ''}`}
-                onClick={() => setActiveFilter(key)}
+                onClick={() => onChangeFilter(key)}
               >
                 {g.filters[key][lang]}
                 <span>({counts[key]})</span>
@@ -54,15 +60,21 @@ export function WorkGallery({ lang }: { lang: Lang }) {
         </div>
 
         <div className="work-grid">
-          {visible.map((project) => (
-            <a key={project.slug} className="project-card" href={`#/project/${project.slug}`}>
+          {visible.map((project, idx) => (
+            <a
+              key={`${activeFilter}-${project.slug}`}
+              className="project-card"
+              href={`#/project/${project.slug}`}
+              data-reveal=""
+              style={{ '--reveal-delay': `${(idx % 3) * 60}ms` } as React.CSSProperties}
+            >
               <div className="project-thumb">
                 <img
                   src={project.cover.thumb}
                   width={project.cover.w}
                   height={project.cover.h}
                   alt={`${project.client} — ${project.title[lang]}`}
-                  loading="eager"
+                  loading={idx < 3 ? 'eager' : 'lazy'}
                   decoding="async"
                 />
               </div>
@@ -83,6 +95,35 @@ export function WorkGallery({ lang }: { lang: Lang }) {
               </div>
             </a>
           ))}
+
+          {activeFilter === 'all' && (
+            <div
+              className="project-card cta-grid-card"
+              data-reveal=""
+              style={{ '--reveal-delay': '120ms' } as React.CSSProperties}
+            >
+              <span className="eyebrow" style={{ marginBottom: '6px' }}>
+                {g.ctaCard.eyebrow[lang]}
+              </span>
+              <h3 className="cta-grid-title">{g.ctaCard.title[lang]}</h3>
+              <p className="cta-grid-desc">{g.ctaCard.desc[lang]}</p>
+              <div className="cta-grid-actions">
+                <a
+                  className="btn btn-accent btn-sm"
+                  href={buildWhatsappUrl(lang)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="whatsapp" size={15} />
+                  <span>{g.ctaCard.ctaWhatsapp[lang]}</span>
+                </a>
+                <a className="btn btn-ghost btn-sm" href="mailto:esl4mali@gmail.com">
+                  <Icon name="email" size={15} />
+                  <span>{g.ctaCard.ctaEmail[lang]}</span>
+                </a>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
