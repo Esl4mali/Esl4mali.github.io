@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم البورتفوليو — إسلام علي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--emerald:#0b2e25;--cream:#f4efe6;--gold:#c19a4b;--line:#ddd3bf;--muted:#5c6a63}
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:#fbf8f1;color:#14201b;line-height:1.6}
+header{background:var(--emerald);color:var(--cream);padding:1.2rem clamp(1rem,4vw,3rem);display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:1.4rem}header a{color:var(--gold)}
+main{display:grid;grid-template-columns:340px 1fr;gap:1.5rem;padding:1.5rem clamp(1rem,4vw,3rem);align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.2rem}
+.panel h2{margin-top:0;font-size:1.1rem}
+button{font-family:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--emerald);background:transparent;color:var(--emerald);padding:.45rem 1.1rem;font-weight:600}
+button.primary{background:var(--emerald);color:var(--cream)}button.gold{background:var(--gold);border-color:var(--gold);color:#241a05}
+button.danger{border-color:#8a2b1d;color:#8a2b1d}button.small{padding:.2rem .7rem;font-size:.85rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+#projectList{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;max-height:70vh;overflow:auto}
+#projectList li{display:flex;gap:.5rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.5rem .7rem;background:#fff}
+#projectList li.selected{border-color:var(--gold);background:#fdf6e3}
+#projectList img{width:52px;height:40px;object-fit:cover;border-radius:8px}
+#projectList .grow{flex:1;min-width:0}#projectList .grow strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#projectList .grow span{color:var(--muted);font-size:.82rem}
+.badge{background:var(--gold);color:#241a05;border-radius:999px;padding:0 .55rem;font-size:.75rem;font-weight:700}
+.badge.hidden-badge{background:#e5ded0;color:var(--muted)}
+label{display:block;font-weight:600;margin:.9rem 0 .3rem}
+input,select,textarea{width:100%;font-family:inherit;border:1px solid var(--line);border-radius:10px;padding:.55rem .8rem;background:#fff}
+textarea{min-height:74px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.check{display:flex;gap:.5rem;align-items:center;font-weight:600;margin-top:1rem}
+.check input{width:auto}
+.img-row{display:grid;grid-template-columns:90px 1fr auto;gap:.7rem;align-items:start;border:1px solid var(--line);border-radius:12px;padding:.6rem;margin:.6rem 0}
+.img-row img{width:90px;height:68px;object-fit:cover;border-radius:8px;background:var(--cream)}
+.note{color:var(--muted);font-size:.9rem}
+#status{font-weight:700;margin:1rem 0}
+@media(max-width:900px){main{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>لوحة تحكم البورتفوليو</h1>
+  <nav><a href="index.html">عرض الموقع</a> · <a href="README.md">دليل الاستخدام</a></nav>
+</header>
+<main>
+  <section class="panel">
+    <h2>المشاريع (<span id="count">0</span>)</h2>
+    <div class="toolbar">
+      <button id="addBtn" class="primary" type="button">+ مشروع جديد</button>
+      <button id="discardBtn" type="button">تجاهل المسودة</button>
+    </div>
+    <ul id="projectList"></ul>
+    <p class="note">التعديلات تُحفظ تلقائيًا كمسودة في متصفحك. النشر يكون بتصدير JSON أو الحفظ على GitHub من الأسفل.</p>
+  </section>
+
+  <section class="panel">
+    <h2 id="formTitle">اختر مشروعًا للتعديل</h2>
+    <form id="editForm" hidden>
+      <div class="grid2">
+        <div><label>المعرّف (id) — إنجليزي بلا مسافات</label><input name="id" required pattern="[a-z0-9\-]+"></div>
+        <div><label>العميل</label><input name="client"></div>
+        <div><label>السنة</label><input name="year" placeholder="2026"></div>
+        <div><label>التصنيف</label>
+          <select name="category">
+            <option value="identity">هوية بصرية</option>
+            <option value="packaging">تغليف</option>
+            <option value="print">طباعة وريتيل</option>
+            <option value="social">حملات</option>
+          </select></div>
+        <div><label>عبر وكالة/استوديو (اختياري)</label><input name="agency"></div>
+      </div>
+      <label class="check"><input type="checkbox" name="flagship"> مشروع رئيسي (Flagship — يظهر في دراسات الحالة)</label>
+      <label class="check"><input type="checkbox" name="visible"> ظاهر في الموقع</label>
+
+      <div class="grid2">
+        <div><label>العنوان EN</label><input name="title_en"></div>
+        <div><label>العنوان AR</label><input name="title_ar"></div>
+        <div><label>الوصف EN</label><textarea name="summary_en"></textarea></div>
+        <div><label>الوصف AR</label><textarea name="summary_ar"></textarea></div>
+        <div><label>الدور EN</label><input name="role_en"></div>
+        <div><label>الدور AR</label><input name="role_ar"></div>
+        <div><label>المخرجات EN</label><textarea name="deliverables_en"></textarea></div>
+        <div><label>المخرجات AR</label><textarea name="deliverables_ar"></textarea></div>
+        <div><label>الأسواق EN</label><input name="markets_en"></div>
+        <div><label>الأسواق AR</label><input name="markets_ar"></div>
+        <div><label>النتيجة EN</label><textarea name="outcome_en"></textarea></div>
+        <div><label>النتيجة AR</label><textarea name="outcome_ar"></textarea></div>
+      </div>
+
+      <h3>الصور</h3>
+      <p class="note">الصورة الأولى هي الغلاف. اختر من الصور الموجودة أو ارفع صورة جديدة للمعاينة (تُرفع مع الحفظ على GitHub).</p>
+      <div id="imageRows"></div>
+      <div class="toolbar">
+        <button id="addImageBtn" type="button">+ صورة من الموجود</button>
+        <label style="margin:0"><span class="note">رفع صورة:</span> <input id="uploadInput" type="file" accept="image/*" style="width:auto;border:none;padding:0"></label>
+      </div>
+      <datalist id="existingImages"></datalist>
+
+      <div class="toolbar" style="margin-top:1.4rem">
+        <button class="primary" type="submit">حفظ في المسودة</button>
+        <button id="deleteBtn" class="danger" type="button">حذف المشروع</button>
+      </div>
+    </form>
+
+    <hr style="border:none;border-top:1px solid var(--line);margin:2rem 0">
+    <h2>النشر</h2>
+    <div class="toolbar">
+      <button id="exportBtn" class="gold" type="button">تصدير projects.json</button>
+      <label style="margin:0"><span class="note">استيراد JSON:</span> <input id="importInput" type="file" accept="application/json" style="width:auto;border:none;padding:0"></label>
+    </div>
+    <p class="note">التصدير ينزّل ملفًا ترفعه بنفسك إلى الريبو في <code>data/projects.json</code>.</p>
+
+    <h3>الحفظ المباشر على GitHub (اختياري)</h3>
+    <p class="note">التوكن يُحفظ في متصفحك فقط ولا يُرسل لأي جهة غير GitHub. أنشئ Fine-grained token بصلاحية Contents: Read and write على ريبو الموقع فقط (الخطوات في README).</p>
+    <div class="grid2">
+      <div><label>المالك / الريبو</label><input id="ghRepo" value="Esl4mali/Esl4mali.github.io"></div>
+      <div><label>البرانش</label><input id="ghBranch" value="main"></div>
+    </div>
+    <label>التوكن (يُحفظ محليًا في متصفحك)</label>
+    <input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_...">
+    <div class="toolbar" style="margin-top:1rem">
+      <button id="ghSaveBtn" class="primary" type="button">حفظ على GitHub الآن</button>
+      <button id="ghForgetBtn" type="button">نسيان التوكن</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
